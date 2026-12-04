@@ -354,6 +354,7 @@ const APPS=[
 ["Công việc","agent",1,"Agent đăng bài fanpage","Mỗi ngày AI tìm tin Marketing và bất động sản đáng đọc, Gemini viết lại thành bài. Tuấn duyệt một chạm trong Học viện, bài tự lên lịch đăng.","2 bài mỗi ngày, chỉ cần bấm duyệt",["Gemini API","Meta Pages API","Apps Script"],["Gemini viết bài","Duyệt một chạm"]],
 ["Bản thân","hv",1,"Học viện Marketing Engineering","Một thế giới 3D gom mọi lớp học, công cụ và lịch làm việc: lớp AI agent, dữ liệu, bàn duyệt bài, quầy CRM, quầy tài chính, quầy sức khoẻ và đồng hồ Pomodoro.","Mọi công cụ mở ra từ một căn phòng",["Claude","GitHub Pages","Apps Script"],["Lớp học kiểu Coursera","Pomodoro"]],
 ["Bản thân","hsk",6,"App tiếng Trung và Business English","Tự học HSK 1 đến 4 với flashcard, bài khoá, luyện gõ, nghe chép chính tả. Thêm giáo trình Business English B2+ cho Marketing, Bất động sản, Tài chính.","HSK 1–4 và 288 từ Business English",["Claude","GitHub Pages","Đăng nhập Google"],["HSK 1–4","Business English B2+"]],
+["Bản thân","health",2,"App sức khoẻ – Google Health","App cài trên điện thoại, tự kéo số từ Google Health lúc 9h, 17h và 21h: giấc ngủ, HRV, nhịp tim nghỉ, SpO₂, vận động. Mỗi sáng chấm điểm sẵn sàng, gợi ý cường độ tập sau giờ làm, có Bác sĩ AI để hỏi đáp.","Tự cập nhật 3 lần mỗi ngày, không cần nhập tay",["Google Health API","Gemini API","Claude"],["Điểm sẵn sàng mỗi sáng","Bác sĩ AI"]],
 ["Bản thân","bank",3,"Ngân hàng Mintun","App tài chính cá nhân đọc trực tiếp từ Google Sheet thu chi: điểm sức khoẻ tài chính, dòng tiền theo tháng, danh mục cổ phiếu, ETF và tiền gửi. Mèo Mintun gửi lời khuyên mỗi ngày.","Sức khoẻ tài chính cập nhật real-time",["Gemini API","Google Sheet","Khoá 6 số"],["Điểm sức khoẻ tài chính","Lời khuyên AI mỗi ngày"]]];
 
 const fig=([k,c])=>`<figure><img src="img/${k}.webp" alt="${esc(c||"Minh Tuấn")}" decoding="async">${c?`<figcaption>${esc(c)}</figcaption>`:""}</figure>`;
@@ -382,7 +383,7 @@ if(window.gsap)gsap.from(".chip",{y:14,opacity:0,duration:.8,stagger:.15,ease:"e
 list.querySelectorAll(".it button").forEach((b,i)=>b.addEventListener("click",()=>{setApp(i);aStart=performance.now()}));
 setApp(0);
 let lastSlide=performance.now();
-const accTick=now=>{const ims=shot.querySelectorAll("img");if(!still&&ims.length>1&&now-lastSlide>3600){ims[si].classList.remove("on");si=(si+1)%ims.length;ims[si].classList.add("on");panel.dataset.i=si;lastSlide=now}
+const accTick=now=>{const ims=shot.querySelectorAll("img");if(!still&&ims.length>1&&now-lastSlide>3600){ims[si].classList.remove("on");si=(si+1)%ims.length;ims[si].classList.add("on");panel.dataset.i=APPS[ai][1]==="health"?si*3:si;lastSlide=now}
 const p=Math.min((now-aStart)/ADUR,1);const pg=list.querySelectorAll(".prog")[ai];if(pg)pg.style.width=(p*100)+"%";if(!still&&p>=1&&accVis)setApp((ai+1)%APPS.length)};
 let accVis=false;new IntersectionObserver(es=>es.forEach(e=>{accVis=e.isIntersecting;if(accVis)aStart=performance.now()-(Math.min((performance.now()-aStart),ADUR*.0))})).observe(panel);
 
@@ -394,7 +395,7 @@ let x=c*cw+(cw-iw)/2+(rnd()-.5)*cw*.55;x=Math.max(0,Math.min(W-iw,x));const y=r*
 b.style.cssText=`left:${x}px;top:${Math.max(0,y)}px;width:${h>w?iw*.62:iw}px;z-index:${1+Math.floor(rnd()*20)};--r:${((rnd()-.5)*20).toFixed(1)}deg`;maxY=Math.max(maxY,Math.max(0,y)+ih)});fbx.style.height=maxY+24+"px"};
 layout();new ResizeObserver(layout).observe(fbx);
 
-const G={vd:VD,fb:FB.map(x=>x[0]),tl:TLI,cert:["c-tiktok.webp","c-google.webp","c-kuleuven.webp","c-clever-q4.webp"]};APPS.forEach(a=>G["app-"+a[1]]=Array.from({length:a[2]},(_,j)=>`app-${a[1]}-${j+1}.webp`));
+const G={vd:VD,fb:FB.map(x=>x[0]),tl:TLI,cert:["c-tiktok.webp","c-google.webp","c-kuleuven.webp","c-clever-q4.webp"]};APPS.forEach(a=>G["app-"+a[1]]=Array.from({length:a[2]},(_,j)=>`app-${a[1]}-${j+1}.webp`));G["app-health"]=Array.from({length:6},(_,j)=>`app-health-p${j+1}.webp`);
 let cur=null,ci=0;const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc");
 const show=()=>{const a=G[cur];ci=(ci+a.length)%a.length;lbi.style.opacity=0;lbi.onload=()=>lbi.style.opacity=1;lbi.src="img/"+a[ci];lbc.textContent=`${ci+1} / ${a.length}`;[1,-1].forEach(k=>{const p=new Image();p.src="img/"+a[(ci+k+a.length)%a.length]})};
 const openLb=(g,i)=>{cur=g;ci=i;show();lb.classList.add("on");window.__lenis&&window.__lenis.stop();lb.querySelector(".x").focus({preventScroll:true})};
