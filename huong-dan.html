@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hướng dẫn sửa portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Glory:ital,wght@1,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm manual for a non-coder: plain steps, nothing scary
+   IDEA   a printed owner's manual with tabbed chapters
+   PICTURE a map of the project: 3 places it lives, 2 files to touch
+   COLOUR paper #F5F4F0, ink #1B1B22, champagne gold #C9A45C, midnight #16161F for code
+   TYPE   Be Vietnam Pro; Glory italic only for the name
+   LAYOUT sticky contents left on desktop, single column on phone */
+:root{--paper:#F5F4F0;--ink:#1B1B22;--mute:#6B6B76;--line:#DCD9D0;--gold:#C9A45C;--gold2:#9C7A35;--night:#16161F;--ok:#2f7d4f;--bad:#b3261e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.7 "Be Vietnam Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+a{color:var(--gold2)}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.top h1{font-size:clamp(34px,5vw,56px);margin:10px 0 12px}
+.top h1 em{font-family:Glory,sans-serif;font-style:italic;font-weight:800;color:var(--gold2)}
+.top p{max-width:62ch;color:#4a4a55;margin:0}
+.lay{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;margin-top:40px}
+nav.toc{position:sticky;top:20px;align-self:start;font-size:14.5px}
+nav.toc b{display:block;font-size:13px;color:var(--mute);margin-bottom:8px;font-weight:500}
+nav.toc a{display:block;padding:6px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+nav.toc a:hover{color:var(--gold2)}
+section{margin-bottom:56px}
+h2{font-size:clamp(26px,3vw,34px);margin:0 0 14px;padding-top:6px}
+h2 small{display:block;font-size:14px;color:var(--gold2);font-weight:500;letter-spacing:0;margin-bottom:6px}
+h3{font-size:19px;margin:28px 0 8px}
+p,li{max-width:70ch}
+ol,ul{padding-left:22px}
+li{margin:6px 0}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.map div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.map b{display:block;font-size:16px}
+.map span{display:block;font-size:14px;color:var(--mute)}
+.map .main{border:2px solid var(--gold)}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:#16161F;background:var(--gold);border-radius:999px;padding:2px 9px;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#efece4;font-weight:600;font-size:14px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:#ebe7dc;border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+.code{position:relative;background:var(--night);color:#e9e9f1;border-radius:14px;margin:12px 0 16px}
+.code pre{margin:0;padding:16px 18px;overflow-x:auto;font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+.code button{position:absolute;top:8px;right:8px;font:500 12px "Be Vietnam Pro",sans-serif;background:#2b2b3a;color:#fff;border:1px solid #44445a;border-radius:999px;padding:6px 12px;cursor:pointer;min-height:32px}
+.code .cm{color:#9aa0b8}.code .s{color:#e8c98a}
+.note{background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
+.note.bad{border-left-color:var(--bad)}
+.note.ok{border-left-color:var(--ok)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.duo .code pre{font-size:13px}
+.lbl{font-size:13px;font-weight:600;margin:10px 0 -6px}
+.lbl.bad{color:var(--bad)}.lbl.ok{color:var(--ok)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--gold);color:#16161F;text-decoration:none;font-weight:600;margin:4px 8px 4px 0}
+.btn.o{background:#fff;border:1px solid var(--line);color:var(--ink)}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+@media(max-width:860px){.lay{grid-template-columns:minmax(0,1fr)}nav.toc{position:static;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.map,.duo{grid-template-columns:minmax(0,1fr)}}
+@media print{nav.toc,.code button{display:none}.lay{grid-template-columns:1fr}.code{background:#f2f2f2;color:#111}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<span class="tag">Sổ tay riêng</span>
+<h1>Hướng dẫn tự sửa portfolio <em>Minh Tuấn</em></h1>
+<p>Đổi chữ, thêm, bớt, thay ảnh mà không cần Claude và không cần biết code. Mọi bước làm được ngay trên trình duyệt, cả trên điện thoại. Đọc phần 1 và 2 một lần là nắm được hết.</p>
+<p style="margin-top:14px"><a class="btn" href="https://github.com/minhtuanng28/minhtuanng28.github.io/edit/main/noi-dung.js" target="_blank" rel="noopener">Mở file nội dung để sửa</a><a class="btn o" href="https://github.com/minhtuanng28/minhtuanng28.github.io/upload/main/img" target="_blank" rel="noopener">Tải ảnh lên</a><a class="btn o" href="https://minhtuanng28.github.io/" target="_blank" rel="noopener">Xem portfolio</a></p>
+</header>
+
+<div class="lay">
+<nav class="toc"><b>Mục lục</b>
+<a href="#s1">1. Dự án nằm ở đâu</a>
+<a href="#s2">2. Sửa trên GitHub (cách chính)</a>
+<a href="#s3">3. Chuẩn bị ảnh</a>
+<a href="#s4">4. Tải ảnh lên</a>
+<a href="#s5">5. Các việc hay làm</a>
+<a href="#s6">6. Chữ nằm ngoài file nội dung</a>
+<a href="#s7">7. Sửa trên máy tính</a>
+<a href="#s8">8. Khi trang bị lỗi</a>
+<a href="#s9">9. Nhờ Gemini sửa giúp</a>
+<a href="#s10">10. Tủ chứng chỉ trong Học viện</a>
+<a href="#s11">11. Mẹo và câu hỏi hay gặp</a>
+</nav>
+
+<main>
+<section id="s1">
+<h2><small>Phần 1</small>Dự án nằm ở đâu</h2>
+<div class="map">
+<div class="main"><span class="tag">Bản chạy thật</span><b>GitHub</b><span>Repo <code>minhtuanng28.github.io</code>. Sửa ở đây thì link minhtuanng28.github.io đổi theo. Miễn phí, không hết hạn.</span></div>
+<div><b>Máy tính của bạn</b><span><code>D:\08_Ca_Nhan\deal bđs\portfolio-web</code>. Bản sao để dự phòng và xem thử khi không có mạng ổn định.</span></div>
+<div><b>Claude</b><span>Bản artifact cũ trên claude.ai. Không cần dùng nữa, link gửi khách là link GitHub.</span></div>
+</div>
+<p>Trong dự án chỉ có <b>2 thứ bạn cần đụng tới</b>:</p>
+<table>
+<tr><th>Tệp / thư mục</th><th>Chứa gì</th><th>Có nên sửa?</th></tr>
+<tr><td><code>noi-dung.js</code></td><td>Toàn bộ chữ và danh sách ảnh: hành trình, hệ thống, chứng chỉ, giao dịch, ảnh khoảnh khắc, vinh danh, phản hồi, Zalo, email…</td><td><b>Có, sửa ở đây là chính</b></td></tr>
+<tr><td><code>img/</code></td><td>Tất cả ảnh của trang</td><td><b>Có</b>, để thêm hoặc thay ảnh</td></tr>
+<tr><td><code>index.html</code></td><td>Khung trang, hiệu ứng, màu sắc</td><td>Hạn chế, chỉ sửa vài câu chữ theo phần 6</td></tr>
+<tr><td><code>huong-dan.html</code></td><td>Chính tài liệu này</td><td>Không cần</td></tr>
+<tr><td><code>.nojekyll</code></td><td>Tệp kỹ thuật cho GitHub</td><td>Không xoá</td></tr>
+</table>
+</section>
+
+<section id="s2">
+<h2><small>Phần 2</small>Sửa trên GitHub, cách chính</h2>
+<ol>
+<li>Đăng nhập <a href="https://github.com/login" target="_blank" rel="noopener">github.com</a> bằng tài khoản <code>minhtuanng28</code>.</li>
+<li>Bấm nút vàng <b>“Mở file nội dung để sửa”</b> ở đầu trang này, hoặc vào repo → bấm <code>noi-dung.js</code> → bấm biểu tượng bút chì <b>Edit this file</b>.</li>
+<li>Sửa chữ hoặc thêm dòng theo các mẫu ở phần 5. Mỗi mục trong file đều có ghi chú tiếng Việt giải thích.</li>
+<li>Bấm nút xanh <b>Commit changes…</b> ở góc trên bên phải → ô mô tả ghi ngắn việc vừa sửa (ví dụ “thêm ảnh Tết 2027”) → bấm <b>Commit changes</b>.</li>
+<li>Đợi 1–2 phút, mở <a href="https://minhtuanng28.github.io/" target="_blank" rel="noopener">minhtuanng28.github.io</a> và tải lại trang (máy tính: <code>Ctrl + F5</code>; điện thoại: kéo xuống để tải lại).</li>
+</ol>
+<div class="note">Trên điện thoại cũng làm được: mở github.com bằng Safari/Chrome, bấm <b>…</b> → <b>Desktop site</b> nếu không thấy nút bút chì.</div>
+<div class="note ok"><b>Ba quy tắc vàng khi sửa noi-dung.js:</b> chữ luôn nằm trong ngoặc kép <code>"..."</code>; cuối mỗi mục có dấu phẩy <code>,</code>; mở ngoặc nào thì đóng ngoặc đó <code>[ ]</code> <code>{ }</code>. Làm đúng 3 điều này là không bao giờ lỗi.</div>
+</section>
+
+<section id="s3">
+<h2><small>Phần 3</small>Chuẩn bị ảnh trước khi đưa lên</h2>
+<p>Ảnh chụp điện thoại thường nặng 3–20MB, làm trang chậm. Nén về <b>WebP</b> bằng công cụ miễn phí <a href="https://squoosh.app" target="_blank" rel="noopener">squoosh.app</a>:</p>
+<ol>
+<li>Mở squoosh.app, kéo ảnh vào.</li>
+<li>Cột bên phải: <b>Compress</b> chọn <code>WebP</code>, <b>Quality</b> khoảng <code>75</code>.</li>
+<li>Bật <b>Resize</b>, đặt chiều rộng theo bảng dưới (giữ nguyên tỷ lệ).</li>
+<li>Bấm nút tải về. Ảnh nên nhẹ dưới 400KB.</li>
+</ol>
+<table>
+<tr><th>Ảnh dùng cho</th><th>Kích thước gợi ý</th><th>Ghi chú</th></tr>
+<tr><td>Khoảnh khắc (2 hàng ảnh chạy)</td><td>Cạnh dài 900px</td><td>Ảnh dọc hay ngang đều đẹp</td></tr>
+<tr><td>Hệ thống (khung giao diện app)</td><td>Rộng 1600px, tỷ lệ 16:10</td><td>Chụp màn hình máy tính là vừa</td></tr>
+<tr><td>Hành trình</td><td>Rộng 1200px, ảnh ngang 4:3</td><td>Ảnh dọc sẽ bị cắt giữa</td></tr>
+<tr><td>Chứng chỉ</td><td>Rộng 1000px</td><td>Đặt tên bắt đầu bằng <code>c-</code> để hiện nguyên tấm</td></tr>
+<tr><td>Vinh danh, phản hồi</td><td>Cạnh dài 1100px</td><td>Ảnh chụp tin nhắn dọc vẫn được</td></tr>
+</table>
+<h3>Đặt tên ảnh</h3>
+<p>Viết thường, không dấu, không khoảng trắng, dùng gạch ngang. Ví dụ đúng: <code>tet-2027.webp</code>, <code>fb-19.webp</code>, <code>c-meta-blueprint.webp</code>. Ví dụ sai: <code>Ảnh Tết 2027.jpg</code>.</p>
+<div class="note">Dùng ảnh <code>.jpg</code> hoặc <code>.png</code> cũng được, chỉ cần ghi đúng đuôi trong noi-dung.js. WebP chỉ giúp trang nhẹ hơn.</div>
+</section>
+
+<section id="s4">
+<h2><small>Phần 4</small>Tải ảnh lên GitHub</h2>
+<ol>
+<li>Bấm nút <b>“Tải ảnh lên”</b> ở đầu trang này (mở thẳng thư mục <code>img</code>), hoặc vào repo → thư mục <code>img</code> → <b>Add file</b> → <b>Upload files</b>.</li>
+<li>Kéo thả ảnh vào (được nhiều ảnh một lúc).</li>
+<li>Bấm <b>Commit changes</b>.</li>
+<li>Ghi tên ảnh vào đúng chỗ trong noi-dung.js (phần 5). Ảnh chỉ hiện khi tên đã có trong file.</li>
+</ol>
+<div class="note"><b>Thay ảnh cũ:</b> tải ảnh mới lên với <b>đúng tên ảnh cũ</b>, GitHub sẽ ghi đè. Không cần sửa noi-dung.js.</div>
+</section>
+
+<section id="s5">
+<h2><small>Phần 5</small>Các việc hay làm, chép mẫu và sửa</h2>
+
+<h3>5.1 Thêm ảnh vào Khoảnh khắc</h3>
+<p>Tìm <code>khoanhKhacHangTren</code> (hàng trên) hoặc <code>khoanhKhacHangDuoi</code> (hàng dưới), thêm 1 dòng ở bất kỳ vị trí nào trong danh sách:</p>
+<div class="code"><button>Sao chép</button><pre>    ["tet-2027.webp", "Tết Đinh Mùi"],</pre></div>
+<p>Không muốn chú thích thì để trống: <code>["tet-2027.webp", ""],</code></p>
+
+<h3>5.2 Bớt một ảnh hoặc một mục</h3>
+<p>Xoá cả dòng đó. Hoặc an toàn hơn: thêm <code>//</code> vào đầu dòng để tạm ẩn, sau muốn hiện lại thì xoá <code>//</code>.</p>
+<div class="code"><button>Sao chép</button><pre>    // ["p-mirror.webp", ""],</pre></div>
+
+<h3>5.3 Thêm ảnh phản hồi hoặc vinh danh</h3>
+<p>Tải ảnh lên (phần 4), rồi thêm tên vào danh sách <code>phanHoi</code>, <code>vinhDanhHangTren</code> hoặc <code>vinhDanhHangDuoi</code>. Nhớ dấu phẩy:</p>
+<div class="code"><button>Sao chép</button><pre>  phanHoi: ["fb-01.webp", "fb-02.webp", <span class="s">"fb-19.webp"</span>],</pre></div>
+<p>Bức tường phản hồi tự xếp lại cho vừa, không cần chỉnh vị trí.</p>
+
+<h3>5.4 Thêm một mốc Hành trình</h3>
+<p>Trong <code>hanhTrinh</code>, chép khối dưới và dán vào đúng thứ tự thời gian (cũ trên, mới dưới):</p>
+<div class="code"><button>Sao chép</button><pre>    { nam: "2027", chucDanh: "Marketing Manager", noiLam: "Tên công ty", thoiGian: "Từ 03/2027",
+      moTa: "Một hai câu về việc bạn làm và kết quả nổi bật.",
+      anh: "cong-ty-moi.webp", nhan: ["Meta Ads", "CRM"] },</pre></div>
+<p>Chưa có ảnh thì thay dòng <code>anh: ...</code> bằng ô chữ: <code>theChu: ["2027", "mốc mới"],</code></p>
+
+<h3>5.5 Thêm một app vào mục Hệ thống</h3>
+<div class="code"><button>Sao chép</button><pre>    { nhom: "Công việc", ten: "Tên app",
+      moTa: "App làm gì, ai dùng.",
+      ketQua: "Con số kết quả nổi bật",
+      congNghe: ["Claude", "Apps Script"],
+      nhanNoi: ["Nhãn nổi 1", "Nhãn nổi 2"],
+      anh: ["app-moi-1.webp", "app-moi-2.webp"] },</pre></div>
+<p><code>nhom</code> chỉ nhận <code>"Công việc"</code> hoặc <code>"Bản thân"</code>. Ảnh trong <code>anh</code> sẽ tự chuyển lần lượt trong khung.</p>
+
+<h3>5.6 Thêm chứng chỉ</h3>
+<div class="code"><button>Sao chép</button><pre>    { anh: "c-meta-blueprint.webp", ten: "Meta Certified Media Buying", moTa: "Meta Blueprint, 06/2027" },</pre></div>
+<p>Thành tích không có ảnh: <code>{ chu: "Top 1", ten: "Tên giải", moTa: "Năm" },</code></p>
+
+<h3>5.7 Thêm giao dịch được vinh danh</h3>
+<p>Thêm số tiền (đơn vị tỷ, số lẻ dùng dấu chấm) vào dự án có sẵn, hoặc thêm dự án mới. Ô tổng “tỷ” và dải số tiền chạy tự cộng lại:</p>
+<div class="code"><button>Sao chép</button><pre>    { duAn: "Tên dự án mới", tien: [4.5, 6] },</pre></div>
+
+<h3>5.8 Đổi Zalo, email, Facebook, dòng giới thiệu, 3 con số</h3>
+<p>Sửa trong mục <code>thongTin</code> và <code>soLieu</code> ở đầu file. Đổi số Zalo một chỗ là tất cả nút “Nhắn Zalo” trên trang đổi theo.</p>
+<div class="code"><button>Sao chép</button><pre>    zalo: "0961550401",
+    { so: 200, moTa: "sale trong hệ thống quảng cáo" },</pre></div>
+
+<h3>5.9 Thêm đối tác</h3>
+<div class="code"><button>Sao chép</button><pre>  doiTac: ["MIK Group", "Phú Mỹ Hưng", <span class="s">"Tên đối tác mới"</span>],</pre></div>
+</section>
+
+<section id="s6">
+<h2><small>Phần 6</small>Những câu chữ nằm ngoài file nội dung</h2>
+<p>Tiêu đề các mục và vài câu cố định nằm trong <code>index.html</code>. Cách sửa an toàn:</p>
+<ol>
+<li>Mở <code>index.html</code> trên GitHub → bút chì.</li>
+<li>Bấm <code>Ctrl + F</code>, gõ đúng câu cần sửa (bảng dưới).</li>
+<li>Chỉ thay chữ giữa hai dấu <code>&gt;</code> và <code>&lt;</code>, không xoá ký tự <code>&lt; &gt; " =</code>.</li>
+<li>Commit changes.</li>
+</ol>
+<table>
+<tr><th>Câu trên trang</th><th>Tìm bằng</th></tr>
+<tr><td>Mỗi sáng 30 phút, nắm toàn bộ hệ thống 200 sale…</td><td><code>Mỗi sáng 30 phút</code></td></tr>
+<tr><td>Một người vận hành như một phòng marketing thu nhỏ.</td><td><code>phòng marketing thu nhỏ</code></td></tr>
+<tr><td>Mọi hệ thống, trong một buổi sáng.</td><td><code>trong một buổi sáng</code></td></tr>
+<tr><td>Đoạn giới thiệu bản thân trong Hành trình</td><td><code>Tuấn mê khám phá</code></td></tr>
+<tr><td>Các nhãn sở thích (Guitar, chạy bộ…)</td><td><code>HUS Guitar Club</code></td></tr>
+<tr><td>Câu trích Charles R. Swindoll</td><td><code>Life is 10%</code></td></tr>
+<tr><td>Cùng làm dự án tiếp theo với Minh Tuấn</td><td><code>Cùng làm dự án</code></td></tr>
+<tr><td>Mô tả ngắn dưới tên mỗi mục</td><td>gõ vài chữ đầu của câu đó</td></tr>
+</table>
+<div class="note"><b>Ảnh nét vẽ ở đầu trang</b> được tách thành nhiều lớp (bong bóng trôi, bóng đèn vàng), nên không thay đơn giản được. Nên giữ nguyên. Nếu bắt buộc phải đổi: tải ảnh mới lên với tên <code>hero-ink.webp</code>, rồi trong index.html xoá các dòng có <code>class="fl"</code> (là các bong bóng).</div>
+</section>
+
+<section id="s7">
+<h2><small>Phần 7</small>Sửa trên máy tính rồi tải lên</h2>
+<ol>
+<li>Mở thư mục <code>D:\08_Ca_Nhan\deal bđs\portfolio-web</code>.</li>
+<li>Bấm chuột phải <code>noi-dung.js</code> → <b>Open with</b> → VS Code hoặc Notepad. Khi lưu, chọn mã hoá <b>UTF-8</b> để giữ dấu tiếng Việt.</li>
+<li>Thêm ảnh mới vào thư mục <code>img</code>.</li>
+<li>Mở <code>index.html</code> bằng Chrome để xem thử (cần có mạng để tải font và hiệu ứng).</li>
+<li>Ưng rồi thì tải lên GitHub: vào repo → <b>Add file</b> → <b>Upload files</b> → kéo <code>noi-dung.js</code> vào (ảnh mới kéo vào thư mục <code>img</code> như phần 4) → Commit changes.</li>
+</ol>
+<div class="note">Sửa trên GitHub thì nhớ thỉnh thoảng tải bản mới về máy: repo → nút xanh <b>Code</b> → <b>Download ZIP</b>, giải nén đè vào thư mục portfolio-web.</div>
+</section>
+
+<section id="s8">
+<h2><small>Phần 8</small>Khi trang bị lỗi</h2>
+<p><b>Dấu hiệu:</b> góc dưới màn hình hiện hộp đỏ, hoặc một mục bị trống. Hộp đỏ ghi rõ mục nào, dòng nào bị sai.</p>
+<h3>3 lỗi hay gặp</h3>
+<p class="lbl bad">Sai: thiếu dấu phẩy cuối dòng</p>
+<div class="code"><pre>    ["p-library.webp", "Góc đọc"]
+    ["p-tianmen.webp", "Thiên Môn Sơn"],</pre></div>
+<p class="lbl ok">Đúng</p>
+<div class="code"><pre>    ["p-library.webp", "Góc đọc"],
+    ["p-tianmen.webp", "Thiên Môn Sơn"],</pre></div>
+<p class="lbl bad">Sai: thiếu ngoặc kép đóng</p>
+<div class="code"><pre>    ["tet-2027.webp", "Tết Đinh Mùi],</pre></div>
+<p class="lbl ok">Đúng</p>
+<div class="code"><pre>    ["tet-2027.webp", "Tết Đinh Mùi"],</pre></div>
+<p class="lbl bad">Ảnh hiện ô trống: sai tên hoặc chưa tải ảnh lên</p>
+<p>Kiểm tra tên trong noi-dung.js giống hệt tên file trong thư mục <code>img</code>, kể cả đuôi <code>.webp</code> / <code>.jpg</code> và chữ hoa, chữ thường.</p>
+<h3>Không tìm ra lỗi? Quay lại bản trước</h3>
+<ol>
+<li>Trên GitHub mở <code>noi-dung.js</code> → bấm <b>History</b> (biểu tượng đồng hồ) để xem các lần sửa.</li>
+<li>Bấm vào lần sửa trước khi lỗi → bấm <b>…</b> → <b>View file</b> → nút <b>Raw</b> → chọn hết và sao chép.</li>
+<li>Mở lại noi-dung.js → bút chì → xoá hết, dán bản vừa chép → Commit changes. Trang trở lại như cũ.</li>
+</ol>
+<div class="note ok">GitHub lưu lại mọi lần sửa, nên bạn không bao giờ mất bản cũ. Cứ thoải mái thử.</div>
+</section>
+
+<section id="s9">
+<h2><small>Phần 9</small>Nhờ Gemini sửa giúp</h2>
+<p>Bạn có Gemini Pro, dùng được như một trợ lý sửa file. Mở <code>noi-dung.js</code>, chép toàn bộ, rồi dán vào Gemini cùng câu lệnh mẫu:</p>
+<div class="code"><button>Sao chép</button><pre>Đây là file noi-dung.js của web portfolio. Hãy [mô tả việc cần làm,
+ví dụ: thêm mốc hành trình năm 2027, chức danh Marketing Manager
+ở công ty ABC, ảnh tên abc-2027.webp].
+Giữ nguyên toàn bộ định dạng, dấu phẩy, ngoặc kép.
+Trả lại TOÀN BỘ file đã sửa, không giải thích.</pre></div>
+<div class="code"><button>Sao chép</button><pre>Kiểm tra file JavaScript dưới đây có lỗi cú pháp không (thiếu dấu phẩy,
+thiếu ngoặc kép, thiếu ngoặc). Chỉ sửa lỗi cú pháp, không đổi nội dung.
+Trả lại toàn bộ file đã sửa.</pre></div>
+<p>Chép kết quả, dán đè vào noi-dung.js trên GitHub rồi Commit changes.</p>
+</section>
+
+<section id="s10">
+<h2><small>Phần 10</small>Tủ chứng chỉ trong Học viện</h2>
+<p>Thẻ portfolio và 6 chứng chỉ trong Tủ chứng chỉ nằm ở repo <code>minhtuanng28/hsk2</code>, file <code>academy/index.html</code>.</p>
+<ol>
+<li>Mở <a href="https://github.com/minhtuanng28/hsk2/edit/main/academy/index.html" target="_blank" rel="noopener">academy/index.html</a> → bút chì → <code>Ctrl + F</code> tìm <code>const PORTF</code>.</li>
+<li>Mỗi dòng có dạng <code>['Tên chứng chỉ','Ngày','ten-anh.webp'],</code>. Ảnh lấy từ thư mục <code>img</code> của portfolio, nên tải ảnh vào portfolio trước (phần 4).</li>
+<li>Thêm hoặc xoá dòng, Commit changes.</li>
+</ol>
+<div class="code"><button>Sao chép</button><pre> ['Meta Certified Media Buying','06/2027','c-meta-blueprint.webp'],</pre></div>
+<p>Thêm bao nhiêu dòng thì nên sửa luôn số khung trong tủ 3D: tìm <code>let n=6</code> (có 3 chỗ) và đổi <code>6</code> thành tổng số dòng mới.</p>
+</section>
+
+<section id="s11">
+<h2><small>Phần 11</small>Mẹo và câu hỏi hay gặp</h2>
+<table>
+<tr><th>Câu hỏi</th><th>Trả lời</th></tr>
+<tr><td>Sửa rồi mà trang chưa đổi?</td><td>Đợi 1–2 phút. Máy tính bấm <code>Ctrl + F5</code>; iPhone đóng tab rồi mở lại.</td></tr>
+<tr><td>GitHub Pages có tốn tiền hay hết hạn?</td><td>Không. Chỉ cần repo để <b>Public</b> và giữ tài khoản GitHub.</td></tr>
+<tr><td>Muốn có tên miền riêng (minhtuan.vn)?</td><td>Mua tên miền, rồi vào repo → Settings → Pages → Custom domain. Nhà cung cấp tên miền sẽ hướng dẫn trỏ DNS về GitHub.</td></tr>
+<tr><td>Ảnh vinh danh, phản hồi có ai xem được?</td><td>Có. Trang công khai, ai có link đều xem. Che số điện thoại khách trước khi tải lên.</td></tr>
+<tr><td>Đổi thứ tự ảnh hay mốc?</td><td>Cắt cả dòng (hoặc cả khối <code>{ … }</code>) và dán vào vị trí mới, nhớ dấu phẩy.</td></tr>
+<tr><td>Thêm trang tiếng Anh?</td><td>Cách nhanh: nhờ Gemini dịch noi-dung.js, lưu thành bản sao portfolio ở repo khác. Việc này nên có người biết code hỗ trợ.</td></tr>
+</table>
+</section>
+<footer>Sổ tay cho portfolio minhtuanng28.github.io · Cập nhật 12/2026</footer>
+</main>
+</div>
+</div>
+<script>
+{
+document.querySelectorAll(".code button").forEach(b=>b.addEventListener("click",async()=>{const t=b.parentNode.querySelector("pre").innerText;const old=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent="Đã chép"}catch(e){const r=document.createRange();r.selectNodeContents(b.parentNode.querySelector("pre"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Đã chọn, bấm Ctrl+C"}setTimeout(()=>b.textContent=old,1800)}));
+}
+</script>
+</body>
+</html>

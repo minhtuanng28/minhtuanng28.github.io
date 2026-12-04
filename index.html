@@ -350,46 +350,49 @@ html.lock,html.lock body{overflow:hidden}
 </style>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh"><img id="lbi" alt=""><button class="x" aria-label="Đóng">×</button><button class="pv" aria-label="Ảnh trước">‹</button><button class="nx" aria-label="Ảnh sau">›</button><div class="c" id="lbc"></div><div class="hint">Chạm vào ảnh để phóng to</div></div>
 
+<script>window.__ndErr=null;addEventListener("error",e=>{if((e.filename||"").indexOf("noi-dung.js")>-1)window.__ndErr="Lỗi ở dòng "+e.lineno+" của noi-dung.js ("+e.message+").";},true);</script>
+<script src="noi-dung.js"></script>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fmt=n=>n.toLocaleString("vi-VN",{maximumFractionDigits:1});
-const th=n=>n.replace(".webp","-t.webp");
-const VD=Array.from({length:29},(_,i)=>`vd-${String(i+1).padStart(2,"0")}.webp`);
-const PO=VD.slice(0,12).concat(VD[28]),CH=VD.slice(12,28);
-const FB=[[1103,898],[1094,840],[1120,896],[1100,886],[1114,864],[1114,854],[1093,816],[1105,917],[1106,563],[1103,733],[1102,967],[1104,658],[1098,871],[1104,856],[1128,907],[1128,898],[1115,948],[844,1600]].map((d,i)=>[`fb-${String(i+1).padStart(2,"0")}.webp`,...d]);
-const DEALS=[["MeyPearl Phú Quốc",[3.4,3.5,3.3,3.4,11.8,12,5.1,5.1,3.6,4,3.3]],["MeyPearl Harmony Phú Quốc",[3.2,6.2,6.1,2.9,7,10,5,4,5.1]],["Meyhomes Infinity Phú Quốc",[9]],["Rivea Hà Nội",[9.3]],["Imperia Sky Park",[6.8]],["Hà Nội Paragon",[4.2]],["Yên Bình Complex",[2.1]]];
-const R1=[["p-landmark","Sài Gòn từ trên cao"],["w-team","Year End Party 2025"],["p-library","Góc đọc"],["p-tianmen","Thiên Môn Sơn"],["w-gallery","Sales Gallery"],["p-night","Đêm Sài Gòn"],["p-tet","Tết Bính Ngọ"],["p-fenghuang","Phượng Hoàng cổ trấn"],["p-window","Văn phòng"]];
-const R2=[["w-award","Vinh danh phòng Marketing"],["p-spotlight","The Spotlight"],["w-flower","Bàn giao cho khách"],["w-teamprize","Giải đồng đội"],["p-mirror",""],["w-300","Thưởng 300 triệu"],["hero","Một ngày đi làm"],["w-final","Chung kết FinSpark"]];
-const PARTNERS=["MIK Group","Phú Mỹ Hưng","TPBank","Kiên Long Bank","Sofitel Legend Metropole Hà Nội","Lotte Department Store","BVIS","CMC","Canifa","Morinaga","Vikifood","Saymee","Lagoon on Sand","Hải Phát Land","VCCorp","Clever Ads","Vietnam Homes Group","MeyPearl","Imperia Sky Park","Rivea"];
-const TL=[
-["2019","Khoa học thông tin địa không gian","HUS – ĐHQG Hà Nội","Tham gia dự án quốc gia WAMADE (hợp tác Việt Nam – Bỉ), đi thực địa Cao Bằng, Bắc Kạn, Ba Vì. Trưởng ban đối ngoại HUS Guitar Club.","2019 – 2023",["t","HUS","ĐHQG Hà Nội, 2019 – 2023"],["Dự án WAMADE","Nghiên cứu khoa học","HUS Guitar Club"]],
-["2021","Digital Marketing","Hải Phát Land","Công việc marketing đầu tiên, từ năm hai đại học: quảng cáo Google, Facebook, Zalo, SEO, email marketing và nội dung website.","Năm 2 đại học",["t","Năm 2","đại học đã đi làm marketing"],["Google Ads","Facebook Ads","Zalo Ads","SEO","Email"]],
-["2021","Freelancer quảng cáo bất động sản","Sàn và khách hàng cá nhân","Khoảng 50 dự án ở Hà Nội, Hạ Long, Khánh Hoà, Ninh Thuận, TP.HCM, Hậu Giang. Cao điểm 30–50 triệu ngân sách mỗi ngày, có khách đồng hành sang năm thứ 6.","Song song đến nay",["t","50","dự án bất động sản"],["La Emera Hạ Long","Chạy chuyển đổi cho sale"]],
-["2023","Project Development","Vela Corporation","Phát triển dự án vận tải quốc tế tuyến Trung Quốc – Việt Nam: nghiên cứu thị trường, theo dõi đơn hàng, tư vấn giải pháp logistics.","02 – 06/2023",["t","Trung – Việt","tuyến vận tải quốc tế"],["Logistics quốc tế","Quản lý dự án"]],
-["2023","Cử nhân Giỏi, GPA 3.3","HUS – ĐHQG Hà Nội","Tốt nghiệp top 5%. Giải Ba chung kết FinSpark, vào vòng cuối Coke Spark 2023 và F88 NextGen. Phiên dịch cho nhóm sinh viên quốc tế của KU Leuven nghiên cứu phát triển bền vững ở Hoà Bình.","08/2023","w-grad",["Google Digital Garage","KU Leuven – VNU"]],
-["2023","Performance Marketing","VCCorp","Làm việc với các thương hiệu giáo dục, tuyển dụng, du lịch, bất động sản và FMCG, tìm xu hướng truyền thông và đề xuất giải pháp cho khách.","Sau tốt nghiệp",["t","5 ngành","từ giáo dục đến FMCG"],["Giáo dục","Du lịch","Bất động sản","FMCG"]],
-["2024","Technical Marketing Specialist","Clever Ads","Trực tiếp chạy chiến dịch cho TPBank, Kiên Long Bank, MIK Group, Phú Mỹ Hưng, Lotte, Metropole Hà Nội, BVIS, CMC, Morinaga, Saymee. Q4/2024 đạt tỷ lệ lợi nhuận 44,27% trên ngân sách 1,6 tỷ, cao thứ 2 trong đội Facebook Ads Hà Nội.","Từ 05/2024","c-clever-q4",["GA4","Data Studio","Tài chính","Bất động sản","FMCG"]],
-["2025","Head of Marketing","Indochine Sài Gòn","Real Estate Hub và Sales Gallery. Quảng cáo, CRM, dashboard và AI agent cho hệ thống 200 sale. Phòng Marketing hoàn thành xuất sắc nhiệm vụ năm 2025.","Từ 11/2025","w-appoint-stage",["Meta Ads","CRM","AI agent"]],
-["2026","Trưởng nhóm Marketing khu vực miền Nam","Vietnam Homes Group","Được bổ nhiệm sau ba tháng gia nhập Indochine Sài Gòn.","02/2026","w-appoint",[]]];
-const APPS=[
-["Công việc","ads",2,"Ads Command Center","Mọi tài khoản quảng cáo Meta trên một màn hình: chi tiêu, tin nhắn, chi phí mỗi tin theo từng dự án và chiến dịch. Tự cảnh báo tài khoản lỗi và chiến dịch kém.","Thay cả buổi gom số bằng 30 phút mỗi sáng",["Meta Marketing API","Apps Script","Google Sheet","Claude"],["Chi phí / mess theo dự án","Cảnh báo TKQC lỗi"]],
-["Công việc","crm",3,"CRM Fanpage và cầu nối Getfly","Khách để lại số trong inbox fanpage tự vào CRM sau mỗi 15 phút, sale gọi và cập nhật trên app. Khách mới được đẩy thẳng lên Getfly của công ty, chia đúng sale phụ trách dự án.","34.928 khách đã tự đẩy lên Getfly",["Meta Graph API","Getfly API","Apps Script"],["Quét inbox mỗi 15 phút","Tự chia sale theo dự án"]],
-["Công việc","agent",1,"Agent đăng bài fanpage","Mỗi ngày AI tìm tin Marketing và bất động sản đáng đọc, Gemini viết lại thành bài. Tuấn duyệt một chạm trong Học viện, bài tự lên lịch đăng.","2 bài mỗi ngày, chỉ cần bấm duyệt",["Gemini API","Meta Pages API","Apps Script"],["Gemini viết bài","Duyệt một chạm"]],
-["Bản thân","hv",1,"Học viện Marketing Engineering","Một thế giới 3D gom mọi lớp học, công cụ và lịch làm việc: lớp AI agent, dữ liệu, bàn duyệt bài, quầy CRM, quầy tài chính, quầy sức khoẻ và đồng hồ Pomodoro.","Mọi công cụ mở ra từ một căn phòng",["Claude","GitHub Pages","Apps Script"],["Lớp học kiểu Coursera","Pomodoro"]],
-["Bản thân","hsk",6,"App tiếng Trung và Business English","Tự học HSK 1 đến 4 với flashcard, bài khoá, luyện gõ, nghe chép chính tả. Thêm giáo trình Business English B2+ cho Marketing, Bất động sản, Tài chính.","HSK 1–4 và 288 từ Business English",["Claude","GitHub Pages","Đăng nhập Google"],["HSK 1–4","Business English B2+"]],
-["Bản thân","health",2,"App sức khoẻ – Google Health","App cài trên điện thoại, tự kéo số từ Google Health lúc 9h, 17h và 21h: giấc ngủ, HRV, nhịp tim nghỉ, SpO₂, vận động. Mỗi sáng chấm điểm sẵn sàng, gợi ý cường độ tập sau giờ làm, có Bác sĩ AI để hỏi đáp.","Tự cập nhật 3 lần mỗi ngày, không cần nhập tay",["Google Health API","Gemini API","Claude"],["Điểm sẵn sàng mỗi sáng","Bác sĩ AI"]],
-["Bản thân","bank",3,"Ngân hàng Mintun","App tài chính cá nhân đọc trực tiếp từ Google Sheet thu chi: điểm sức khoẻ tài chính, dòng tiền theo tháng, danh mục cổ phiếu, ETF và tiền gửi. Mèo Mintun gửi lời khuyên mỗi ngày.","Sức khoẻ tài chính cập nhật real-time",["Gemini API","Google Sheet","Khoá 6 số"],["Điểm sức khoẻ tài chính","Lời khuyên AI mỗi ngày"]]];
+const N=window.ND||{};
+const warn=m=>{if(document.getElementById("ndwarn"))return;const b=document.createElement("div");b.id="ndwarn";b.setAttribute("role","alert");b.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:99;background:#b3261e;color:#fff;padding:14px 18px;border-radius:14px;font:15px/1.5 system-ui,sans-serif";b.textContent=m+" Xem huong-dan.html, phần “Khi trang bị lỗi”.";document.body.appendChild(b)};
+if(!window.ND)warn("Trang đang lỗi nội dung. "+(window.__ndErr||"Không đọc được file noi-dung.js."));
+addEventListener("error",e=>warn("Trang gặp lỗi: "+(e.message||"")+"."));
+const bad=[];const chk=(k,ok)=>(Array.isArray(N[k])?N[k]:[]).filter((x,i)=>{const g=ok(x);if(!g)bad.push(k+" – mục thứ "+(i+1));return g});
+const isS=x=>typeof x==="string"&&x.length>0,isP=x=>Array.isArray(x)&&isS(x[0]),isO=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
+const arr=x=>Array.isArray(x)?x.filter(v=>v!==undefined&&v!==null):[];
+const th=n=>/^(vd|fb)-\d+\.webp$/.test(n)?n.replace(".webp","-t.webp"):n;
+const PO=chk('vinhDanhHangTren',isS),CH=chk('vinhDanhHangDuoi',isS),VD=[...new Set(PO.concat(CH))];
+const FBDIM={"fb-01.webp": [1103, 898], "fb-02.webp": [1094, 840], "fb-03.webp": [1120, 896], "fb-04.webp": [1100, 886], "fb-05.webp": [1114, 864], "fb-06.webp": [1114, 854], "fb-07.webp": [1093, 816], "fb-08.webp": [1105, 917], "fb-09.webp": [1106, 563], "fb-10.webp": [1103, 733], "fb-11.webp": [1102, 967], "fb-12.webp": [1104, 658], "fb-13.webp": [1098, 871], "fb-14.webp": [1104, 856], "fb-15.webp": [1128, 907], "fb-16.webp": [1128, 898], "fb-17.webp": [1115, 948], "fb-18.webp": [844, 1600]};
+const FB=chk('phanHoi',isS).map(n=>[n,...(FBDIM[n]||[1100,880])]);
+const DEALS=chk('giaoDich',isO).map(g=>[g.duAn||"",arr(g.tien).map(Number).filter(x=>!isNaN(x))]);
+const R1=chk('khoanhKhacHangTren',isP),R2=chk('khoanhKhacHangDuoi',isP);
+const PARTNERS=chk('doiTac',isS);
+const TL=chk('hanhTrinh',isO).map(t=>[t.nam||"",t.chucDanh||"",t.noiLam||"",t.moTa||"",t.thoiGian||"",t.anh?t.anh:["t",arr(t.theChu)[0]||(t.noiLam||"").split(" ")[0],arr(t.theChu)[1]||t.thoiGian||""],arr(t.nhan)]);
+const APPS=chk('heThong',x=>isO(x)&&arr(x.anh).length>0).map((a,i)=>[a.nhom||"","a"+i,arr(a.anh).length,a.ten||"",a.moTa||"",a.ketQua||"",arr(a.congNghe),arr(a.nhanNoi).slice(0,2),arr(a.anh),arr(a.phongTo)]);
+const CC=chk('chungChi',isO),CCI=CC.filter(c=>c.anh).map(c=>c.anh);
+{const T=N.thongTin||{};const q=(sel,f)=>document.querySelectorAll(sel).forEach(f);
+if(T.dongGioiThieu)q(".eyebrow",e=>{e.innerHTML="<i></i>"+esc(T.dongGioiThieu)});
+if(T.moTaNgan)q(".hero .sub",e=>e.textContent=T.moTaNgan);
+if(T.zalo){const z=String(T.zalo).replace(/\D/g,"");q('a[href*="zalo.me/"]',a=>a.href="https://zalo.me/"+z);q('a[href*="zalo.me/"] strong',e=>e.textContent=z.replace(/^(\d{4})(\d{3})(\d+)$/,"$1 $2 $3"))}
+if(T.email){q('a[href^="mailto:"]',a=>{a.href="mailto:"+T.email;a.textContent=T.email});q("[data-copy]",b=>b.dataset.copy=T.email)}
+if(T.facebook){q('a[href*="facebook.com"]',a=>a.href=T.facebook);q('a[href*="facebook.com"] strong',e=>e.textContent=T.facebook.replace(/^https?:\/\/(www\.)?/,""))}
+const qt=document.querySelector(".quote");if(qt&&T.cauTrich)qt.innerHTML="“"+esc(T.cauTrich)+"”<small>"+esc(T.nguonCauTrich||"")+"</small>";
+const SL=chk('soLieu',isO).slice(0,3),sg=document.getElementById("stats");if(sg&&SL.length)sg.innerHTML=SL.map(x=>`<div><b data-n="${Number(x.so)||0}">${fmt(Number(x.so)||0)}</b><span>${esc(x.moTa||"")}</span></div>`).join("")+`<div><b><span data-n="0" id="tot">0</span><small>tỷ</small></b><span>tiền hàng từ giao dịch được vinh danh</span></div>`;
+if(bad.length)warn("Có dòng viết sai trong noi-dung.js: "+bad.slice(0,3).join("; ")+". Thường do thiếu dấu phẩy ở cuối dòng ngay phía trên, hoặc thiếu ảnh.");
+const tg=document.querySelector(".tiles");if(tg&&CC.length)tg.innerHTML=CC.map(c=>`<div class="tile">${c.anh?`<div class="v" data-g="cert" data-i="${CCI.indexOf(c.anh)}" style="cursor:zoom-in"><img src="img/${esc(c.anh)}" alt="${esc(c.ten||"")}" loading="lazy"></div>`:`<div class="v t">${esc(c.chu||"").replace(/\n/g,"<br>")}</div>`}<h3>${esc(c.ten||"")}</h3><p>${esc(c.moTa||"")}</p></div>`).join("")}
 
-const fig=([k,c])=>`<figure><img src="img/${k}.webp" alt="${esc(c||"Minh Tuấn")}" decoding="async">${c?`<figcaption>${esc(c)}</figcaption>`:""}</figure>`;
+const fig=([k,c])=>`<figure><img src="img/${esc(k)}" alt="${esc(c||"Minh Tuấn")}" decoding="async">${c?`<figcaption>${esc(c)}</figcaption>`:""}</figure>`;
 document.getElementById("r1").innerHTML=R1.map(fig).join("").repeat(2);
 document.getElementById("r2").innerHTML=R2.map(fig).join("").repeat(2);
 const hf=n=>`<figure data-g="vd" data-i="${VD.indexOf(n)}"><img src="img/${th(n)}" alt="Vinh danh giao dịch" loading="lazy" decoding="async"></figure>`;
 document.getElementById("r4").innerHTML=PO.map(hf).join("").repeat(2);
 document.getElementById("r5").innerHTML=CH.map(hf).join("").repeat(2);
-const TLI=TL.filter(t=>typeof t[5]==="string").map(t=>t[5]+".webp");
-document.getElementById("tl").innerHTML=TL.map(([y,h,o,p,w,m,c])=>{const media=typeof m==="string"?`<div class="ph z${m.startsWith("c-")?" doc":""}" data-g="tl" data-i="${TLI.indexOf(m+".webp")}"><img src="img/${m}.webp" alt="${esc(h)} – ${esc(o)}" loading="lazy" decoding="async"></div>`:Array.isArray(m)?`<div class="ph t"><div><b>${esc(m[1])}</b><span>${esc(m[2])}</span></div></div>`:`<div class="ph t"><div><b>${esc(o.split(" ")[0])}</b><span>${esc(w)}</span></div></div>`;
+const TLI=TL.filter(t=>typeof t[5]==="string").map(t=>t[5]);
+document.getElementById("tl").innerHTML=TL.map(([y,h,o,p,w,m,c])=>{const media=typeof m==="string"?`<div class="ph z${m.startsWith("c-")?" doc":""}" data-g="tl" data-i="${TLI.indexOf(m)}"><img src="img/${esc(m)}" alt="${esc(h)} – ${esc(o)}" loading="lazy" decoding="async"></div>`:Array.isArray(m)?`<div class="ph t"><div><b>${esc(m[1])}</b><span>${esc(m[2])}</span></div></div>`:`<div class="ph t"><div><b>${esc(o.split(" ")[0])}</b><span>${esc(w)}</span></div></div>`;
 return `<li><div class="yr">${esc(y)}<span class="when">${esc(w)}</span></div><div><h3>${esc(h)} <span class="org">· ${esc(o)}</span></h3><p>${esc(p)}</p>${c.length?`<div class="cps">${c.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}</div>${media}</li>`}).join("");
 document.getElementById("r6").innerHTML=PARTNERS.map(x=>`<span>${esc(x)}</span>`).join("").repeat(2);
 const chips=[];DEALS.forEach(([p,v])=>v.forEach(x=>chips.push([p,x])));
@@ -404,25 +407,25 @@ let ai=0,si=0,timer=null,aStart=0;const ADUR=9000;const acc=document.querySelect
 const placePanel=()=>{if(mq.matches){const host=list.querySelectorAll('.it')[ai].querySelector('.bd>div');if(panel.parentNode!==host)host.prepend(panel)}else if(panel.parentNode!==acc)acc.appendChild(panel)};
 (mq.addEventListener?mq.addEventListener('change',placePanel):mq.addListener(placePanel));
 const setApp=i=>{ai=i;const a=APPS[i];pt.textContent=a[3];panel.dataset.g="app-"+a[1];si=0;panel.dataset.i=0;
-shot.innerHTML=Array.from({length:a[2]},(_,j)=>`<img src="img/app-${a[1]}-${j+1}.webp" alt="${esc(a[3])} – ảnh ${j+1}" decoding="async"${j?"":' class="on"'}>`).join("")+`<div class="chips">${a[7].map((c,j)=>`<span class="chip" style="${j?"right:6%;bottom:12%":"left:5%;top:10%"}">${esc(c)}</span>`).join("")}</div>`;
+shot.innerHTML=a[8].map((f,j)=>`<img src="img/${esc(f)}" alt="${esc(a[3])} – ảnh ${j+1}" decoding="async"${j?"":' class="on"'}>`).join("")+`<div class="chips">${a[7].map((c,j)=>`<span class="chip" style="${j?"right:6%;bottom:12%":"left:5%;top:10%"}">${esc(c)}</span>`).join("")}</div>`;
 list.querySelectorAll(".it").forEach((el,j)=>{el.classList.toggle("on",j===i);el.querySelector("button").setAttribute("aria-expanded",j===i);el.querySelector(".prog").style.width="0"});
 placePanel();if(window.gsap)gsap.from(".chip",{y:14,opacity:0,duration:.8,stagger:.15,ease:"expo.out",delay:.3});aStart=performance.now()};
 list.querySelectorAll(".it button").forEach((b,i)=>b.addEventListener("click",()=>{setApp(i);aStart=performance.now();if(mq.matches){const y=b.getBoundingClientRect().top+scrollY-84;window.__lenis?window.__lenis.scrollTo(y,{duration:.8}):scrollTo({top:y,behavior:"smooth"})}}));
-setApp(0);
+if(APPS.length)setApp(0);
 let lastSlide=performance.now();
-const accTick=now=>{const ims=shot.querySelectorAll("img");if(!still&&ims.length>1&&now-lastSlide>3600){ims[si].classList.remove("on");si=(si+1)%ims.length;ims[si].classList.add("on");panel.dataset.i=APPS[ai][1]==="health"?si*3:si;lastSlide=now}
+const accTick=now=>{if(!APPS.length)return;const ims=shot.querySelectorAll("img");if(!still&&ims.length>1&&now-lastSlide>3600){ims[si].classList.remove("on");si=(si+1)%ims.length;ims[si].classList.add("on");panel.dataset.i=APPS[ai][9].length?Math.floor(si*APPS[ai][9].length/APPS[ai][8].length):si;lastSlide=now}
 const p=Math.min((now-aStart)/ADUR,1);const pg=list.querySelectorAll(".prog")[ai];if(pg)pg.style.width=mq.matches?"0":(p*100)+"%";if(!still&&p>=1&&accVis&&!mq.matches)setApp((ai+1)%APPS.length)};
 let accVis=false;new IntersectionObserver(es=>es.forEach(e=>{accVis=e.isIntersecting;if(accVis)aStart=performance.now()-(Math.min((performance.now()-aStart),ADUR*.0))})).observe(panel);
 
 const fbx=document.getElementById("fbx");
 fbx.innerHTML=FB.map(([n,w,h],i)=>`<button data-g="fb" data-i="${i}" aria-label="Phóng to phản hồi ${i+1}"><img src="img/${th(n)}" alt="Phản hồi ${i+1}" width="${w}" height="${h}" loading="lazy" decoding="async"></button>`).join("");
 const layout=()=>{const W=fbx.clientWidth,cols=W>1000?6:W>720?4:3,cw=W/cols,iw=Math.min(cw*1.38,W*.5);let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-let maxY=0;const rowH=iw*.66;[...fbx.children].forEach((b,i)=>{const [,w,h]=FB[i];const ih=iw*h/w*(h>w?.62:1);const c=i%cols,r=Math.floor(i/cols);
+let maxY=0;const rowH=iw*.66;[...fbx.children].forEach((b,i)=>{const im=b.querySelector("img");const w=im.naturalWidth||FB[i][1],h=im.naturalHeight||FB[i][2];const ih=iw*h/w*(h>w?.62:1);const c=i%cols,r=Math.floor(i/cols);
 let x=c*cw+(cw-iw)/2+(rnd()-.5)*cw*.55;x=Math.max(0,Math.min(W-iw,x));const y=r*rowH+(rnd()-.5)*rowH*.35+(c%2?rowH*.22:0);
 b.style.cssText=`left:${x}px;top:${Math.max(0,y)}px;width:${h>w?iw*.62:iw}px;z-index:${1+Math.floor(rnd()*20)};--r:${((rnd()-.5)*20).toFixed(1)}deg`;maxY=Math.max(maxY,Math.max(0,y)+ih)});fbx.style.height=maxY+24+"px"};
-layout();new ResizeObserver(layout).observe(fbx);
+layout();new ResizeObserver(layout).observe(fbx);let lt=0;fbx.querySelectorAll("img").forEach(im=>im.addEventListener("load",()=>{clearTimeout(lt);lt=setTimeout(layout,120)}));
 
-const G={vd:VD,fb:FB.map(x=>x[0]),tl:TLI,cert:["c-tiktok.webp","c-google.webp","c-kuleuven.webp","c-clever-q4.webp"]};APPS.forEach(a=>G["app-"+a[1]]=Array.from({length:a[2]},(_,j)=>`app-${a[1]}-${j+1}.webp`));G["app-health"]=Array.from({length:6},(_,j)=>`app-health-p${j+1}.webp`);
+const G={vd:VD,fb:FB.map(x=>x[0]),tl:TLI,cert:CCI};APPS.forEach(a=>G["app-"+a[1]]=a[9].length?a[9]:a[8]);
 let cur=null,ci=0;const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc");
 const show=()=>{const a=G[cur];ci=(ci+a.length)%a.length;lb.classList.remove('zm');lbi.style.opacity=0;lbi.onload=()=>lbi.style.opacity=1;lbi.src="img/"+a[ci];lbc.textContent=`${ci+1} / ${a.length}`;[1,-1].forEach(k=>{const p=new Image();p.src="img/"+a[(ci+k+a.length)%a.length]})};
 const openLb=(g,i)=>{cur=g;ci=i;show();lb.classList.add("on");document.documentElement.classList.add('lock');window.__lenis&&window.__lenis.stop();lb.querySelector(".x").focus({preventScroll:true})};
