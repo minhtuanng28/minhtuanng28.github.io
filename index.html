@@ -195,9 +195,30 @@ h1,h2,h3{font-weight:500;letter-spacing:-.022em;line-height:1.08;margin:0}
 </section>
 
 <style>
+.who{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:clamp(36px,5vw,56px)}
+.who p{margin:0;color:var(--mute);font-size:17px}
+.who blockquote{margin:0;font-size:clamp(20px,2vw,24px);letter-spacing:-.015em;line-height:1.35;color:#3a3a44;border-left:2px solid var(--gold);padding-left:18px}
+.who blockquote small{display:block;margin-top:8px;font-size:13px;color:var(--mute);letter-spacing:.02em}
+.hob{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hob span{font-size:14px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
+.partners{display:flex;align-items:center;gap:16px;margin:0 0 clamp(40px,5vw,64px);padding-block:22px;border-block:1px solid var(--line)}
+.partners>small{flex:none;font-size:13px;color:var(--mute);max-width:9em;line-height:1.3}
+.partners .ticker{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.partners .track span{font-size:clamp(20px,2vw,26px);font-weight:500;letter-spacing:-.02em;color:#8b8b96;white-space:nowrap}
+.tl .org{color:var(--gold2);font-weight:500}
+.tl .when{display:block;font-size:14px;color:var(--mute);margin-top:6px;white-space:nowrap}
+.tl .cps{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tl .cps span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff}
+.ph.z{cursor:zoom-in}
+.ph.doc{background:#fff;border:1px solid var(--line)}
+.ph.doc img{object-fit:contain;height:100%;padding:10px;transform:none!important}
+.ph.t{display:grid;place-items:center;aspect-ratio:auto;min-height:160px;background:#fff;border:1px solid var(--line);padding:22px;text-align:center}
+.ph.t b{font-size:clamp(30px,3.4vw,46px);font-weight:500;letter-spacing:-.03em;color:var(--gold2);line-height:1}
+.ph.t span{display:block;margin-top:8px;font-size:14px;color:var(--mute)}
+@media(max-width:820px){.who{grid-template-columns:minmax(0,1fr)}.partners{flex-direction:column;align-items:stretch}.partners>small{max-width:none}}
 .tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .tl li{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr) minmax(0,.9fr);gap:20px 40px;padding-block:clamp(26px,3.6vw,44px);border-bottom:1px solid var(--line);align-items:center}
-.yr{font-size:clamp(30px,3.4vw,46px);font-weight:500;letter-spacing:-.03em;color:var(--gold2);white-space:nowrap}
+.yr{font-size:clamp(30px,3.4vw,46px);font-weight:500;letter-spacing:-.03em;color:var(--gold2);white-space:nowrap;line-height:1}
 .tl h3{font-size:clamp(22px,2.2vw,28px);margin:0 0 8px}
 .tl p{margin:0;color:var(--mute);max-width:46ch}
 .ph{border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--paper2)}
@@ -206,13 +227,19 @@ h1,h2,h3{font-weight:500;letter-spacing:-.022em;line-height:1.08;margin:0}
 </style>
 <section class="band" id="hanh-trinh" style="padding-top:clamp(40px,6vw,72px)"><div class="wrap">
 <div class="sec-h"><h2>Hành trình</h2><p>Từ bản đồ số đến bảng số liệu quảng cáo.</p></div>
+<div class="who">
+<div><p>Tuấn mê khám phá, thích đi nhiều nơi, gặp người mới và làm những việc sáng tạo. Học khoa học địa không gian nhưng bén duyên marketing từ năm hai đại học, rồi đi một mạch từ chạy quảng cáo đến xây cả hệ thống cho đội sale.</p>
+<div class="hob"><span>Guitar · HUS Guitar Club</span><span>Chạy bộ cộng đồng</span><span>Du lịch, văn hoá mới</span><span>Tình nguyện, hiến máu</span><span>Tiếng Anh, tiếng Trung</span></div></div>
+<blockquote>“Life is 10% what happens to us and 90% how we react to it.”<small>Charles R. Swindoll · câu Tuấn tâm đắc</small></blockquote>
+</div>
+<div class="partners"><small>Đã làm việc cùng các thương hiệu</small><div class="ticker" data-dir="-1"><div class="track" id="r6"></div></div></div>
 <ol class="tl" id="tl"></ol>
 </div></section>
 
 <style>
 .hon{overflow:hidden}
 .hon .reel figure{height:clamp(260px,30vw,420px);background:var(--night3);cursor:zoom-in}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(40px,5vw,64px)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(40px,5vw,64px)}
 .tile .v{border-radius:18px;background:var(--night2);border:1px solid var(--dline);aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;padding:18px}
 .tile .v img{border-radius:8px;max-height:100%;width:auto}
 .tile .v.t{font-size:clamp(28px,3vw,40px);font-weight:500;letter-spacing:-.03em;color:var(--gold);text-align:center;line-height:1}
@@ -229,9 +256,11 @@ h1,h2,h3{font-weight:500;letter-spacing:-.022em;line-height:1.08;margin:0}
 <p class="dnote">Tiền hàng theo thông báo vinh danh nội bộ IDC – VNHG. Giao dịch do đội sale chốt, marketing đồng hành.</p>
 <div class="tiles">
 <div class="tile"><div class="v t">Giải Ba</div><h3>Chung kết FinSpark</h3><p>Unleash your inner Maverick</p></div>
-<div class="tile"><div class="v"><img src="img/c-tiktok.webp" alt="Chứng chỉ TikTok Media Buying Professional" loading="lazy"></div><h3>TikTok Media Buying</h3><p>Professional, 04/2025</p></div>
-<div class="tile"><div class="v"><img src="img/c-google.webp" alt="Chứng nhận Google Digital Garage" loading="lazy"></div><h3>Google Digital Garage</h3><p>Fundamentals of Digital Marketing, 07/2023</p></div>
-<div class="tile"><div class="v t">Cử nhân<br>Giỏi</div><h3>ĐH Khoa học Tự nhiên</h3><p>ĐHQG Hà Nội, 2023</p></div>
+<div class="tile"><div class="v" data-g="cert" data-i="0" style="cursor:zoom-in"><img src="img/c-tiktok.webp" alt="Chứng chỉ TikTok Media Buying Professional" loading="lazy"></div><h3>TikTok Media Buying</h3><p>Professional, 04/2025</p></div>
+<div class="tile"><div class="v" data-g="cert" data-i="1" style="cursor:zoom-in"><img src="img/c-google.webp" alt="Chứng nhận Google Digital Garage" loading="lazy"></div><h3>Google Digital Garage</h3><p>Fundamentals of Digital Marketing, 07/2023</p></div>
+<div class="tile"><div class="v" data-g="cert" data-i="2" style="cursor:zoom-in"><img src="img/c-kuleuven.webp" alt="Certificate of Acknowledgment KU Leuven – VLIR-UOS – VNU" loading="lazy"></div><h3>KU Leuven · VLIR-UOS · VNU</h3><p>Certificate of Acknowledgment, 09/2023</p></div>
+<div class="tile"><div class="v" data-g="cert" data-i="3" style="cursor:zoom-in"><img src="img/c-clever-q4.webp" alt="Bảng hiệu suất Q4/2024 Clever Ads" loading="lazy"></div><h3>Top 2 hiệu suất Q4/2024</h3><p>Clever Ads, tỷ lệ lợi nhuận 44,27%</p></div>
+<div class="tile"><div class="v t">Cử nhân<br>Giỏi</div><h3>ĐH Khoa học Tự nhiên</h3><p>ĐHQG Hà Nội, GPA 3.3, top 5%</p></div>
 </div>
 </div>
 </section>
@@ -308,7 +337,17 @@ const FB=[[1103,898],[1094,840],[1120,896],[1100,886],[1114,864],[1114,854],[109
 const DEALS=[["MeyPearl Phú Quốc",[3.4,3.5,3.3,3.4,11.8,12,5.1,5.1,3.6,4,3.3]],["MeyPearl Harmony Phú Quốc",[3.2,6.2,6.1,2.9,7,10,5,4,5.1]],["Meyhomes Infinity Phú Quốc",[9]],["Rivea Hà Nội",[9.3]],["Imperia Sky Park",[6.8]],["Hà Nội Paragon",[4.2]],["Yên Bình Complex",[2.1]]];
 const R1=[["p-landmark","Sài Gòn từ trên cao"],["w-team","Year End Party 2025"],["p-library","Góc đọc"],["p-tianmen","Thiên Môn Sơn"],["w-gallery","Sales Gallery"],["p-night","Đêm Sài Gòn"],["p-tet","Tết Bính Ngọ"],["p-fenghuang","Phượng Hoàng cổ trấn"],["p-window","Văn phòng"]];
 const R2=[["w-award","Vinh danh phòng Marketing"],["p-spotlight","The Spotlight"],["w-flower","Bàn giao cho khách"],["w-teamprize","Giải đồng đội"],["p-mirror",""],["w-300","Thưởng 300 triệu"],["hero","Một ngày đi làm"],["w-final","Chung kết FinSpark"]];
-const TL=[["2023","Cử nhân Giỏi","Khoa học thông tin địa không gian, ĐH Khoa học Tự nhiên – ĐHQG Hà Nội.","w-grad"],["2023","Vào chung kết các cuộc thi","Giải Ba chung kết FinSpark. Vào vòng phỏng vấn cuối Coke Spark 2023 và F88 NextGen.","w-finspark"],["2025","Chạy quảng cáo bài bản","Chứng chỉ TikTok Media Buying Professional. Phòng Marketing hoàn thành xuất sắc nhiệm vụ năm 2025.","w-award"],["2026","Trưởng nhóm Marketing","Bổ nhiệm Trưởng nhóm Marketing khu vực miền Nam, Vietnam Homes Group.","w-appoint"],["Nay","Head of Marketing","Indochine Sài Gòn – Real Estate Hub và Sales Gallery. Quảng cáo, CRM, dashboard và AI agent cho đội sale.","w-gallery"]];
+const PARTNERS=["MIK Group","Phú Mỹ Hưng","TPBank","Kiên Long Bank","Sofitel Legend Metropole Hà Nội","Lotte Department Store","BVIS","CMC","Canifa","Morinaga","Vikifood","Saymee","Lagoon on Sand","Hải Phát Land","VCCorp","Clever Ads","Vietnam Homes Group","MeyPearl","Imperia Sky Park","Rivea"];
+const TL=[
+["2019","Khoa học thông tin địa không gian","HUS – ĐHQG Hà Nội","Tham gia dự án quốc gia WAMADE (hợp tác Việt Nam – Bỉ), đi thực địa Cao Bằng, Bắc Kạn, Ba Vì. Trưởng ban đối ngoại HUS Guitar Club.","2019 – 2023",["t","HUS","ĐHQG Hà Nội, 2019 – 2023"],["Dự án WAMADE","Nghiên cứu khoa học","HUS Guitar Club"]],
+["2021","Digital Marketing","Hải Phát Land","Công việc marketing đầu tiên, từ năm hai đại học: quảng cáo Google, Facebook, Zalo, SEO, email marketing và nội dung website.","Năm 2 đại học",["t","Năm 2","đại học đã đi làm marketing"],["Google Ads","Facebook Ads","Zalo Ads","SEO","Email"]],
+["2021","Freelancer quảng cáo bất động sản","Sàn và khách hàng cá nhân","Khoảng 50 dự án ở Hà Nội, Hạ Long, Khánh Hoà, Ninh Thuận, TP.HCM, Hậu Giang. Cao điểm 30–50 triệu ngân sách mỗi ngày, có khách đồng hành sang năm thứ 6.","Song song đến nay",["t","50","dự án bất động sản"],["La Emera Hạ Long","Chạy chuyển đổi cho sale"]],
+["2023","Project Development","Vela Corporation","Phát triển dự án vận tải quốc tế tuyến Trung Quốc – Việt Nam: nghiên cứu thị trường, theo dõi đơn hàng, tư vấn giải pháp logistics.","02 – 06/2023",["t","Trung – Việt","tuyến vận tải quốc tế"],["Logistics quốc tế","Quản lý dự án"]],
+["2023","Cử nhân Giỏi, GPA 3.3","HUS – ĐHQG Hà Nội","Tốt nghiệp top 5%. Giải Ba chung kết FinSpark, vào vòng cuối Coke Spark 2023 và F88 NextGen. Phiên dịch cho nhóm sinh viên quốc tế của KU Leuven nghiên cứu phát triển bền vững ở Hoà Bình.","08/2023","w-grad",["Google Digital Garage","KU Leuven – VNU"]],
+["2023","Performance Marketing","VCCorp","Làm việc với các thương hiệu giáo dục, tuyển dụng, du lịch, bất động sản và FMCG, tìm xu hướng truyền thông và đề xuất giải pháp cho khách.","Sau tốt nghiệp",["t","5 ngành","từ giáo dục đến FMCG"],["Giáo dục","Du lịch","Bất động sản","FMCG"]],
+["2024","Technical Marketing Specialist","Clever Ads","Trực tiếp chạy chiến dịch cho TPBank, Kiên Long Bank, MIK Group, Phú Mỹ Hưng, Lotte, Metropole Hà Nội, BVIS, CMC, Morinaga, Saymee. Q4/2024 đạt tỷ lệ lợi nhuận 44,27% trên ngân sách 1,6 tỷ, cao thứ 2 trong đội Facebook Ads Hà Nội.","Từ 05/2024","c-clever-q4",["GA4","Data Studio","Tài chính","Bất động sản","FMCG"]],
+["2025","Head of Marketing","Indochine Sài Gòn","Real Estate Hub và Sales Gallery. Quảng cáo, CRM, dashboard và AI agent cho hệ thống 200 sale. Phòng Marketing hoàn thành xuất sắc nhiệm vụ năm 2025.","Từ 11/2025","w-gallery",["Meta Ads","CRM","AI agent"]],
+["2026","Trưởng nhóm Marketing khu vực miền Nam","Vietnam Homes Group","Được bổ nhiệm sau ba tháng gia nhập Indochine Sài Gòn.","02/2026","w-appoint",[]]];
 const APPS=[
 ["Công việc","ads",2,"Ads Command Center","Mọi tài khoản quảng cáo Meta trên một màn hình: chi tiêu, tin nhắn, chi phí mỗi tin theo từng dự án và chiến dịch. Tự cảnh báo tài khoản lỗi và chiến dịch kém.","Thay cả buổi gom số bằng 30 phút mỗi sáng",["Meta Marketing API","Apps Script","Google Sheet","Claude"],["Chi phí / mess theo dự án","Cảnh báo TKQC lỗi"]],
 ["Công việc","crm",3,"CRM Fanpage và cầu nối Getfly","Khách để lại số trong inbox fanpage tự vào CRM sau mỗi 15 phút, sale gọi và cập nhật trên app. Khách mới được đẩy thẳng lên Getfly của công ty, chia đúng sale phụ trách dự án.","34.928 khách đã tự đẩy lên Getfly",["Meta Graph API","Getfly API","Apps Script"],["Quét inbox mỗi 15 phút","Tự chia sale theo dự án"]],
@@ -323,7 +362,10 @@ document.getElementById("r2").innerHTML=R2.map(fig).join("").repeat(2);
 const hf=n=>`<figure data-g="vd" data-i="${VD.indexOf(n)}"><img src="img/${th(n)}" alt="Vinh danh giao dịch" decoding="async"></figure>`;
 document.getElementById("r4").innerHTML=PO.map(hf).join("").repeat(2);
 document.getElementById("r5").innerHTML=CH.map(hf).join("").repeat(2);
-document.getElementById("tl").innerHTML=TL.map(([y,h,p,k])=>`<li><div class="yr">${esc(y)}</div><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div><div class="ph"><img src="img/${k}.webp" alt="${esc(h)}" decoding="async"></div></li>`).join("");
+const TLI=TL.filter(t=>typeof t[5]==="string").map(t=>t[5]+".webp");
+document.getElementById("tl").innerHTML=TL.map(([y,h,o,p,w,m,c])=>{const media=typeof m==="string"?`<div class="ph z${m.startsWith("c-")?" doc":""}" data-g="tl" data-i="${TLI.indexOf(m+".webp")}"><img src="img/${m}.webp" alt="${esc(h)} – ${esc(o)}" decoding="async"></div>`:Array.isArray(m)?`<div class="ph t"><div><b>${esc(m[1])}</b><span>${esc(m[2])}</span></div></div>`:`<div class="ph t"><div><b>${esc(o.split(" ")[0])}</b><span>${esc(w)}</span></div></div>`;
+return `<li><div class="yr">${esc(y)}<span class="when">${esc(w)}</span></div><div><h3>${esc(h)} <span class="org">· ${esc(o)}</span></h3><p>${esc(p)}</p>${c.length?`<div class="cps">${c.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}</div>${media}</li>`}).join("");
+document.getElementById("r6").innerHTML=PARTNERS.map(x=>`<span>${esc(x)}</span>`).join("").repeat(2);
 const chips=[];DEALS.forEach(([p,v])=>v.forEach(x=>chips.push([p,x])));
 for(let i=chips.length-1;i>0;i--){const j=(i*7919)%(i+1);[chips[i],chips[j]]=[chips[j],chips[i]]}
 document.getElementById("r0").innerHTML=chips.map(([p,x])=>`<span><b>${fmt(x)} tỷ</b>${esc(p)}</span>`).join("").repeat(2);
@@ -352,7 +394,7 @@ let x=c*cw+(cw-iw)/2+(rnd()-.5)*cw*.55;x=Math.max(0,Math.min(W-iw,x));const y=r*
 b.style.cssText=`left:${x}px;top:${Math.max(0,y)}px;width:${h>w?iw*.62:iw}px;z-index:${1+Math.floor(rnd()*20)};--r:${((rnd()-.5)*20).toFixed(1)}deg`;maxY=Math.max(maxY,Math.max(0,y)+ih)});fbx.style.height=maxY+24+"px"};
 layout();new ResizeObserver(layout).observe(fbx);
 
-const G={vd:VD,fb:FB.map(x=>x[0])};APPS.forEach(a=>G["app-"+a[1]]=Array.from({length:a[2]},(_,j)=>`app-${a[1]}-${j+1}.webp`));
+const G={vd:VD,fb:FB.map(x=>x[0]),tl:TLI,cert:["c-tiktok.webp","c-google.webp","c-kuleuven.webp","c-clever-q4.webp"]};APPS.forEach(a=>G["app-"+a[1]]=Array.from({length:a[2]},(_,j)=>`app-${a[1]}-${j+1}.webp`));
 let cur=null,ci=0;const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc");
 const show=()=>{const a=G[cur];ci=(ci+a.length)%a.length;lbi.style.opacity=0;lbi.onload=()=>lbi.style.opacity=1;lbi.src="img/"+a[ci];lbc.textContent=`${ci+1} / ${a.length}`;[1,-1].forEach(k=>{const p=new Image();p.src="img/"+a[(ci+k+a.length)%a.length]})};
 const openLb=(g,i)=>{cur=g;ci=i;show();lb.classList.add("on");window.__lenis&&window.__lenis.stop();lb.querySelector(".x").focus({preventScroll:true})};
@@ -373,7 +415,7 @@ reels.forEach(r=>{r.el.addEventListener("mouseenter",()=>r.p=1);r.el.addEventLis
 const measure=()=>reels.forEach(r=>{r.w=r.t.scrollWidth/2;if(r.dir>0&&r.x===0)r.x=-r.w});
 measure();addEventListener("resize",measure);addEventListener("load",measure);
 document.getElementById("pz").addEventListener("click",e=>{paused=!paused;e.currentTarget.textContent=paused?"▶":"❚❚";e.currentTarget.setAttribute("aria-label",paused?"Chạy tiếp dải chạy":"Tạm dừng dải chạy")});
-const step=dt=>{if(still)return;const boost=1+Math.min(Math.abs(vel)*.12,6);reels.forEach(r=>{if(!r.w)return;if(r.tk&&paused)return;if(r.p&&r.el.closest(".hon"))return;const sp=(r.tk?40:34)*boost*r.dir*(vel<-.5?-1:1);r.x+=sp*dt;if(r.x<=-r.w)r.x+=r.w;if(r.x>0)r.x-=r.w;r.t.style.transform=`translate3d(${r.x}px,0,0)`})};
+const step=dt=>{if(still)return;const boost=1+Math.min(Math.abs(vel)*.12,6);reels.forEach(r=>{if(!r.w)return;if(r.tk&&paused&&r.el.id==="tk")return;if(r.p&&r.el.closest(".hon"))return;const sp=(r.tk?40:34)*boost*r.dir*(vel<-.5?-1:1);r.x+=sp*dt;if(r.x<=-r.w)r.x+=r.w;if(r.x>0)r.x-=r.w;r.t.style.transform=`translate3d(${r.x}px,0,0)`})};
 const st=document.querySelectorAll("#stats [data-n]");
 
 const boot=()=>{
