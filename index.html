@@ -22,6 +22,8 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button,a{touch-action:manipulation}
 a{color:inherit}
 h1,h2,h3{font-weight:500;letter-spacing:-.022em;line-height:1.08;margin:0}
 .wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
@@ -54,19 +56,31 @@ h1,h2,h3{font-weight:500;letter-spacing:-.022em;line-height:1.08;margin:0}
 .nav ul a{text-decoration:none;color:#3b3b45;transition:color .3s}
 .nav ul a:hover{color:var(--ink)}
 .nav .acts{display:flex;gap:8px}
-@media(max-width:960px){.nav ul{display:none}}
-@media(max-width:520px){.nav .acts .o{display:none}.brand small{display:none}}
+.menu{display:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(27,27,34,.18);background:rgba(255,255,255,.55);cursor:pointer;place-items:center;padding:0}
+.menu i{display:block;width:18px;height:1.6px;background:var(--ink);position:relative;transition:transform .35s}
+.menu i::before,.menu i::after{content:"";position:absolute;left:0;width:18px;height:1.6px;background:var(--ink);transition:transform .35s,top .35s}
+.menu i::before{top:-6px}.menu i::after{top:6px}
+.nav.open .menu i{background:transparent}.nav.open .menu i::before{top:0;transform:rotate(45deg)}.nav.open .menu i::after{top:0;transform:rotate(-45deg)}
+.sheet{position:fixed;left:0;right:0;top:0;z-index:25;background:rgba(245,244,240,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:84px max(5vw,20px) 28px;transform:translateY(-102%);transition:transform .55s cubic-bezier(.2,.7,.2,1);box-shadow:0 30px 60px -30px rgba(0,0,0,.25)}
+.nav.open+.sheet{transform:none}
+.sheet a{display:flex;justify-content:space-between;align-items:center;min-height:56px;border-bottom:1px solid var(--line);font-size:22px;font-weight:500;letter-spacing:-.02em;text-decoration:none}
+.sheet a::after{content:"→";color:var(--gold2);font-size:18px}
+.sheet .pill{margin-top:20px;width:100%;min-height:52px;font-size:16px;border-bottom:0}
+.sheet .pill::after{content:none}
+@media(max-width:960px){.nav ul{display:none}.menu{display:grid}.nav .acts .o{display:none}}
+@media(max-width:380px){.brand small{display:none}}
 </style>
 <nav class="nav" id="nav"><div class="in">
 <a class="brand" href="#top"><span class="name">Minh Tuấn</span><small>Portfolio</small></a>
 <ul><li><a href="#he-thong">Hệ thống</a></li><li><a href="#khoanh-khac">Khoảnh khắc</a></li><li><a href="#hanh-trinh">Hành trình</a></li><li><a href="#ghi-nhan">Ghi nhận</a></li><li><a href="#phan-hoi">Phản hồi</a></li></ul>
-<div class="acts"><a class="pill o" href="#lien-he" style="min-height:38px;padding:0 16px">Liên hệ</a><a class="pill g" href="https://zalo.me/0961550401" target="_blank" rel="noopener" style="min-height:38px;padding:0 16px">Nhắn Zalo</a></div>
+<div class="acts"><a class="pill o" href="#lien-he" style="min-height:40px;padding:0 16px">Liên hệ</a><a class="pill g" href="https://zalo.me/0961550401" target="_blank" rel="noopener" style="min-height:40px;padding:0 16px">Nhắn Zalo</a><button class="menu" id="mn" aria-label="Mở menu" aria-expanded="false"><i></i></button></div>
 </div></nav>
+<div class="sheet" id="sheet" aria-hidden="true"><a href="#he-thong">Hệ thống</a><a href="#khoanh-khac">Khoảnh khắc</a><a href="#hanh-trinh">Hành trình</a><a href="#ghi-nhan">Ghi nhận</a><a href="#phan-hoi">Phản hồi</a><a href="#lien-he">Liên hệ</a><a class="pill g" href="https://zalo.me/0961550401" target="_blank" rel="noopener">Nhắn Zalo cho Tuấn</a></div>
 
 <style>
 .hero{position:relative;background:linear-gradient(180deg,#CFCBDC 0%,#E7DCD3 34%,#F3EDE5 58%,var(--paper) 100%);padding-top:clamp(110px,14vw,170px);overflow:hidden}
 .hero .t{text-align:center;position:relative;z-index:2}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:#4a4757;background:rgba(255,255,255,.5);border:1px solid rgba(27,27,34,.08);border-radius:999px;padding:6px 14px 6px 8px;margin-bottom:22px}
+.eyebrow{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;font-size:15px;color:#4a4757;background:rgba(255,255,255,.5);border:1px solid rgba(27,27,34,.08);border-radius:999px;padding:6px 14px 6px 8px;margin-bottom:22px}
 .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,164,92,.22)}
 .hero h1{font-size:clamp(52px,8.4vw,120px);line-height:.95}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
@@ -82,6 +96,8 @@ h1,h2,h3{font-weight:500;letter-spacing:-.022em;line-height:1.08;margin:0}
 .sm .fl{animation-name:bob2}
 @keyframes bob2{0%,100%{transform:translate(0,0)}50%{transform:translate(12%,-28%)}}
 .ground{position:absolute;left:0;right:0;bottom:0;height:14%;background:linear-gradient(0deg,var(--paper),rgba(245,244,240,0))}
+@media(max-width:600px){.eyebrow{font-size:12.5px;gap:8px;padding:5px 12px 5px 7px}.hero{padding-top:104px}.stage{width:158%;max-width:none;margin-left:-29%;margin-top:4px}.hero .sub{font-size:17px}.hero .cta .pill{min-height:48px}}
+@media(min-width:601px) and (max-width:1024px){.stage{width:118%;max-width:none;margin-left:-9%}}
 </style>
 <header class="hero" id="top">
 <div class="wrap t">
@@ -91,7 +107,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.022em;line-height:1.08;margin:0}
 <div class="cta"><a class="pill g" href="https://zalo.me/0961550401" target="_blank" rel="noopener">Nhắn Zalo cho Tuấn</a><a class="pill o" href="#he-thong">Xem hệ thống</a></div>
 </div>
 <div class="stage" id="stage">
-<img class="base" src="img/hero-ink.webp" alt="Tranh nét vẽ Tuấn ngồi làm việc bên laptop, mèo ngủ bên cạnh, các ý tưởng bay trên đầu" width="3344" height="1882">
+<img class="base" src="img/hero-ink.webp" fetchpriority="high" alt="Tranh nét vẽ Tuấn ngồi làm việc bên laptop, mèo ngủ bên cạnh, các ý tưởng bay trên đầu" width="3344" height="1882">
 <img class="fl" src="img/b-bed.webp" alt="" style="left:34.57%;top:29.76%;width:9.45%;--t:7s;--dl:-1s;--r:-2deg">
 <img class="fl" src="img/b-scr.webp" alt="" style="left:42.82%;top:19.98%;width:6.94%;--t:5.5s;--dl:-3s">
 <img class="fl" src="img/b-bulb.webp" alt="" style="left:52.15%;top:22.32%;width:7.66%;--t:6.4s;--dl:-.5s;--r:2.5deg">
@@ -111,7 +127,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.022em;line-height:1.08;margin:0}
 .track{display:flex;gap:44px;width:max-content;will-change:transform;align-items:center}
 .ticker .track span{font-size:clamp(22px,2.4vw,30px);font-weight:500;letter-spacing:-.02em;color:#cfcfdc;white-space:nowrap}
 .ticker .track span b{font-weight:500;color:var(--gold);margin-right:10px}
-.pause{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--dline);background:var(--night3);color:var(--mist);cursor:pointer;display:grid;place-items:center;font-size:12px}
+.pause{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--dline);background:var(--night3);color:var(--mist);cursor:pointer;display:grid;place-items:center;font-size:12px}
 .kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--dline);text-align:left}
 .kpi div{padding:26px 22px 0;border-left:1px solid var(--dline)}
 .kpi div:first-child{border-left:0;padding-left:0}
@@ -164,7 +180,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.022em;line-height:1.08;margin:0}
 .chip{position:absolute;background:rgba(255,255,255,.94);color:#1B1B22;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);white-space:nowrap}
 .chip::before{content:"✦";color:var(--gold2);margin-right:7px}
 .panel .note{margin:12px 4px 0;font-size:13px;color:var(--dim)}
-@media(max-width:860px){.acc{grid-template-columns:minmax(0,1fr)}.panel{position:relative;top:0;order:-1}}
+@media(max-width:860px){.it .bd{transition:none}.acc{grid-template-columns:minmax(0,1fr)}.panel{position:relative;top:0;margin:4px 0 16px;border-radius:16px;padding:10px}.it button{min-height:56px;padding:14px 0}.chip{font-size:12px;padding:6px 11px}}
 </style>
 <section class="dark band sys" id="he-thong"><div class="wrap">
 <h2>Mọi hệ thống, trong một buổi sáng.</h2>
@@ -179,11 +195,12 @@ h1,h2,h3{font-weight:500;letter-spacing:-.022em;line-height:1.08;margin:0}
 .sec-h{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
 .sec-h h2{font-size:clamp(34px,4.4vw,56px)}
 .sec-h p{margin:0;color:var(--mute);max-width:40ch}
-.reel{overflow:hidden;padding-block:8px}
+.reel{overflow:hidden;padding-block:8px;cursor:grab}
+.reel.drag{cursor:grabbing}
 .reel .track{gap:16px}
 .reel figure{margin:0;flex:none;height:clamp(220px,28vw,380px);border-radius:20px;overflow:hidden;background:var(--paper2);position:relative}
 .reel figure img{height:100%;width:auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.reel figure:hover img{transform:scale(1.05)}
+@media(hover:hover){.reel figure:hover img{transform:scale(1.05)}}
 .reel figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 12px;font-size:13px}
 .reel+.reel{margin-top:16px}
 @media (prefers-reduced-motion:reduce){.reel,.ticker{overflow-x:auto}}
@@ -268,8 +285,10 @@ h1,h2,h3{font-weight:500;letter-spacing:-.022em;line-height:1.08;margin:0}
 <style>
 .fbx{position:relative;margin:8px auto 0;width:min(1400px,calc(100% - 2*max(3vw,16px)))}
 .fbx button{position:absolute;padding:7px;border:1px solid #E6E2D8;background:#fff;border-radius:14px;overflow:hidden;cursor:zoom-in;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -22px rgba(30,25,10,.45);transform:rotate(var(--r));transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .55s}
-.fbx button:hover,.fbx button:focus-visible{transform:rotate(0) scale(1.08);z-index:60!important;box-shadow:0 30px 70px -24px rgba(30,25,10,.55)}
-.fbx img{width:100%;height:auto;border-radius:8px}
+.fbx button:focus-visible{transform:rotate(0) scale(1.08);z-index:60!important;box-shadow:0 30px 70px -24px rgba(30,25,10,.55)}
+.fbx img{width:100%;height:auto;border-radius:8px;pointer-events:none}
+@media(hover:hover){.fbx button:hover{transform:rotate(0) scale(1.08);z-index:60!important;box-shadow:0 30px 70px -24px rgba(30,25,10,.55)}}
+.fbx button:active{transform:rotate(0) scale(1.04)}
 .quote{text-align:center;max-width:30ch;margin:clamp(48px,6vw,80px) auto 0;font-size:clamp(24px,2.6vw,34px);font-weight:400;letter-spacing:-.02em;line-height:1.3;color:#4a4a55;text-wrap:balance}
 .quote small{display:block;margin-top:14px;font-size:15px;color:var(--mute);letter-spacing:0}
 </style>
@@ -317,13 +336,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <style>
 .lb{position:fixed;inset:0;z-index:80;background:rgba(14,14,20,.93);display:none;align-items:center;justify-content:center;padding:56px 64px}
 .lb.on{display:flex}
+.lb.zm{overflow:auto;align-items:flex-start;justify-content:flex-start;padding:0}
+.lb.zm img{flex:none;max-width:none;max-height:none;width:min(240%,2000px);border-radius:0;cursor:zoom-out}
+.lb img{cursor:zoom-in;touch-action:manipulation}
+.lb .hint{position:absolute;top:18px;left:0;right:0;text-align:center;color:#9c9cb0;font-size:13px;pointer-events:none}
+.lb.zm .hint,.lb.zm .pv,.lb.zm .nx{display:none}
+html.lock,html.lock body{overflow:hidden}
 .lb img{max-width:100%;max-height:100%;border-radius:10px;object-fit:contain;transition:opacity .25s}
 .lb .x,.lb .pv,.lb .nx{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid #44445a;background:rgba(30,30,42,.8);color:#fff;font-size:22px;cursor:pointer;display:grid;place-items:center}
-.lb .x{top:12px;right:12px}.lb .pv{left:10px;top:50%;margin-top:-24px}.lb .nx{right:10px;top:50%;margin-top:-24px}
+.lb .x{top:max(12px,env(safe-area-inset-top));right:12px;z-index:2;position:fixed}.lb .pv{left:10px;top:50%;margin-top:-24px}.lb .nx{right:10px;top:50%;margin-top:-24px}
 .lb .c{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#b9b9cc;font-size:14px}
 @media(max-width:600px){.lb{padding:56px 8px}.lb .pv,.lb .nx{top:auto;bottom:6px;margin:0}}
 </style>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh"><img id="lbi" alt=""><button class="x" aria-label="Đóng">×</button><button class="pv" aria-label="Ảnh trước">‹</button><button class="nx" aria-label="Ảnh sau">›</button><div class="c" id="lbc"></div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh"><img id="lbi" alt=""><button class="x" aria-label="Đóng">×</button><button class="pv" aria-label="Ảnh trước">‹</button><button class="nx" aria-label="Ảnh sau">›</button><div class="c" id="lbc"></div><div class="hint">Chạm vào ảnh để phóng to</div></div>
 
 <script>
 {
@@ -360,11 +385,11 @@ const APPS=[
 const fig=([k,c])=>`<figure><img src="img/${k}.webp" alt="${esc(c||"Minh Tuấn")}" decoding="async">${c?`<figcaption>${esc(c)}</figcaption>`:""}</figure>`;
 document.getElementById("r1").innerHTML=R1.map(fig).join("").repeat(2);
 document.getElementById("r2").innerHTML=R2.map(fig).join("").repeat(2);
-const hf=n=>`<figure data-g="vd" data-i="${VD.indexOf(n)}"><img src="img/${th(n)}" alt="Vinh danh giao dịch" decoding="async"></figure>`;
+const hf=n=>`<figure data-g="vd" data-i="${VD.indexOf(n)}"><img src="img/${th(n)}" alt="Vinh danh giao dịch" loading="lazy" decoding="async"></figure>`;
 document.getElementById("r4").innerHTML=PO.map(hf).join("").repeat(2);
 document.getElementById("r5").innerHTML=CH.map(hf).join("").repeat(2);
 const TLI=TL.filter(t=>typeof t[5]==="string").map(t=>t[5]+".webp");
-document.getElementById("tl").innerHTML=TL.map(([y,h,o,p,w,m,c])=>{const media=typeof m==="string"?`<div class="ph z${m.startsWith("c-")?" doc":""}" data-g="tl" data-i="${TLI.indexOf(m+".webp")}"><img src="img/${m}.webp" alt="${esc(h)} – ${esc(o)}" decoding="async"></div>`:Array.isArray(m)?`<div class="ph t"><div><b>${esc(m[1])}</b><span>${esc(m[2])}</span></div></div>`:`<div class="ph t"><div><b>${esc(o.split(" ")[0])}</b><span>${esc(w)}</span></div></div>`;
+document.getElementById("tl").innerHTML=TL.map(([y,h,o,p,w,m,c])=>{const media=typeof m==="string"?`<div class="ph z${m.startsWith("c-")?" doc":""}" data-g="tl" data-i="${TLI.indexOf(m+".webp")}"><img src="img/${m}.webp" alt="${esc(h)} – ${esc(o)}" loading="lazy" decoding="async"></div>`:Array.isArray(m)?`<div class="ph t"><div><b>${esc(m[1])}</b><span>${esc(m[2])}</span></div></div>`:`<div class="ph t"><div><b>${esc(o.split(" ")[0])}</b><span>${esc(w)}</span></div></div>`;
 return `<li><div class="yr">${esc(y)}<span class="when">${esc(w)}</span></div><div><h3>${esc(h)} <span class="org">· ${esc(o)}</span></h3><p>${esc(p)}</p>${c.length?`<div class="cps">${c.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}</div>${media}</li>`}).join("");
 document.getElementById("r6").innerHTML=PARTNERS.map(x=>`<span>${esc(x)}</span>`).join("").repeat(2);
 const chips=[];DEALS.forEach(([p,v])=>v.forEach(x=>chips.push([p,x])));
@@ -375,16 +400,18 @@ const tot=document.getElementById("tot");tot.dataset.n=total;tot.textContent=fmt
 
 const list=document.getElementById("list"),shot=document.getElementById("shot"),pt=document.getElementById("pt"),panel=document.getElementById("panel");
 list.innerHTML=APPS.map(([g,k,n,t,d,m,tg],i)=>`<div class="it${i?"":" on"}"><button aria-expanded="${i?"false":"true"}">${esc(t)}<small>${esc(g)}</small></button><div class="bd"><div><p>${esc(d)}</p><p class="m">${esc(m)}</p><div class="tags">${tg.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div></div><i class="prog"></i></div>`).join("");
-let ai=0,si=0,timer=null,aStart=0;const ADUR=9000;
+let ai=0,si=0,timer=null,aStart=0;const ADUR=9000;const acc=document.querySelector('.acc'),mq=matchMedia('(max-width:860px)');
+const placePanel=()=>{if(mq.matches){const host=list.querySelectorAll('.it')[ai].querySelector('.bd>div');if(panel.parentNode!==host)host.prepend(panel)}else if(panel.parentNode!==acc)acc.appendChild(panel)};
+(mq.addEventListener?mq.addEventListener('change',placePanel):mq.addListener(placePanel));
 const setApp=i=>{ai=i;const a=APPS[i];pt.textContent=a[3];panel.dataset.g="app-"+a[1];si=0;panel.dataset.i=0;
 shot.innerHTML=Array.from({length:a[2]},(_,j)=>`<img src="img/app-${a[1]}-${j+1}.webp" alt="${esc(a[3])} – ảnh ${j+1}" decoding="async"${j?"":' class="on"'}>`).join("")+`<div class="chips">${a[7].map((c,j)=>`<span class="chip" style="${j?"right:6%;bottom:12%":"left:5%;top:10%"}">${esc(c)}</span>`).join("")}</div>`;
 list.querySelectorAll(".it").forEach((el,j)=>{el.classList.toggle("on",j===i);el.querySelector("button").setAttribute("aria-expanded",j===i);el.querySelector(".prog").style.width="0"});
-if(window.gsap)gsap.from(".chip",{y:14,opacity:0,duration:.8,stagger:.15,ease:"expo.out",delay:.3});aStart=performance.now()};
-list.querySelectorAll(".it button").forEach((b,i)=>b.addEventListener("click",()=>{setApp(i);aStart=performance.now()}));
+placePanel();if(window.gsap)gsap.from(".chip",{y:14,opacity:0,duration:.8,stagger:.15,ease:"expo.out",delay:.3});aStart=performance.now()};
+list.querySelectorAll(".it button").forEach((b,i)=>b.addEventListener("click",()=>{setApp(i);aStart=performance.now();if(mq.matches){const y=b.getBoundingClientRect().top+scrollY-84;window.__lenis?window.__lenis.scrollTo(y,{duration:.8}):scrollTo({top:y,behavior:"smooth"})}}));
 setApp(0);
 let lastSlide=performance.now();
 const accTick=now=>{const ims=shot.querySelectorAll("img");if(!still&&ims.length>1&&now-lastSlide>3600){ims[si].classList.remove("on");si=(si+1)%ims.length;ims[si].classList.add("on");panel.dataset.i=APPS[ai][1]==="health"?si*3:si;lastSlide=now}
-const p=Math.min((now-aStart)/ADUR,1);const pg=list.querySelectorAll(".prog")[ai];if(pg)pg.style.width=(p*100)+"%";if(!still&&p>=1&&accVis)setApp((ai+1)%APPS.length)};
+const p=Math.min((now-aStart)/ADUR,1);const pg=list.querySelectorAll(".prog")[ai];if(pg)pg.style.width=mq.matches?"0":(p*100)+"%";if(!still&&p>=1&&accVis&&!mq.matches)setApp((ai+1)%APPS.length)};
 let accVis=false;new IntersectionObserver(es=>es.forEach(e=>{accVis=e.isIntersecting;if(accVis)aStart=performance.now()-(Math.min((performance.now()-aStart),ADUR*.0))})).observe(panel);
 
 const fbx=document.getElementById("fbx");
@@ -397,26 +424,40 @@ layout();new ResizeObserver(layout).observe(fbx);
 
 const G={vd:VD,fb:FB.map(x=>x[0]),tl:TLI,cert:["c-tiktok.webp","c-google.webp","c-kuleuven.webp","c-clever-q4.webp"]};APPS.forEach(a=>G["app-"+a[1]]=Array.from({length:a[2]},(_,j)=>`app-${a[1]}-${j+1}.webp`));G["app-health"]=Array.from({length:6},(_,j)=>`app-health-p${j+1}.webp`);
 let cur=null,ci=0;const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc");
-const show=()=>{const a=G[cur];ci=(ci+a.length)%a.length;lbi.style.opacity=0;lbi.onload=()=>lbi.style.opacity=1;lbi.src="img/"+a[ci];lbc.textContent=`${ci+1} / ${a.length}`;[1,-1].forEach(k=>{const p=new Image();p.src="img/"+a[(ci+k+a.length)%a.length]})};
-const openLb=(g,i)=>{cur=g;ci=i;show();lb.classList.add("on");window.__lenis&&window.__lenis.stop();lb.querySelector(".x").focus({preventScroll:true})};
-const closeLb=()=>{lb.classList.remove("on");window.__lenis&&window.__lenis.start()};
+const show=()=>{const a=G[cur];ci=(ci+a.length)%a.length;lb.classList.remove('zm');lbi.style.opacity=0;lbi.onload=()=>lbi.style.opacity=1;lbi.src="img/"+a[ci];lbc.textContent=`${ci+1} / ${a.length}`;[1,-1].forEach(k=>{const p=new Image();p.src="img/"+a[(ci+k+a.length)%a.length]})};
+const openLb=(g,i)=>{cur=g;ci=i;show();lb.classList.add("on");document.documentElement.classList.add('lock');window.__lenis&&window.__lenis.stop();lb.querySelector(".x").focus({preventScroll:true})};
+const closeLb=()=>{lb.classList.remove("on","zm");document.documentElement.classList.remove('lock');window.__lenis&&window.__lenis.start()};
 document.addEventListener("click",e=>{const t=e.target.closest("[data-g]");if(t&&!lb.contains(t))openLb(t.dataset.g,+t.dataset.i||0)});
 panel.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openLb(panel.dataset.g,+panel.dataset.i)}});
 lb.addEventListener("click",e=>{if(e.target===lb)closeLb()});
+lbi.addEventListener("click",e=>{e.stopPropagation();const r=lbi.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;const z=lb.classList.toggle("zm");if(z)requestAnimationFrame(()=>{lb.scrollLeft=lbi.offsetWidth*fx-lb.clientWidth/2;lb.scrollTop=lbi.offsetHeight*fy-lb.clientHeight/2});else lb.scrollTo(0,0)});
 lb.querySelector(".x").onclick=closeLb;lb.querySelector(".pv").onclick=()=>{ci--;show()};lb.querySelector(".nx").onclick=()=>{ci++;show()};
 addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft"){ci--;show()}if(e.key==="ArrowRight"){ci++;show()}});
-let tx=0;lb.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});lb.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){ci+=d<0?1:-1;show()}},{passive:true});
+let tx=0;lb.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});lb.addEventListener("touchend",e=>{if(lb.classList.contains('zm'))return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){ci+=d<0?1:-1;show()}},{passive:true});
 document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async e=>{e.preventDefault();const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Đã chép"}catch(_){b.textContent="Chép thủ công"}setTimeout(()=>b.textContent=t,1600)}));
 
-const nav=document.getElementById("nav");
+const nav=document.getElementById("nav"),mn=document.getElementById("mn"),sheet=document.getElementById("sheet");
+const setMenu=o=>{nav.classList.toggle("open",o);mn.setAttribute("aria-expanded",o);mn.setAttribute("aria-label",o?"Đóng menu":"Mở menu");sheet.setAttribute("aria-hidden",!o);nav.classList.toggle("on",o||scrollY>30)};
+mn.addEventListener("click",()=>setMenu(!nav.classList.contains("open")));
+sheet.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
 addEventListener("scroll",()=>nav.classList.toggle("on",scrollY>30),{passive:true});
 let vel=0,paused=false;
 const reels=[...document.querySelectorAll(".reel,.ticker")].map(el=>({el,t:el.querySelector(".track"),dir:+(el.dataset.dir||-1),x:0,w:0,p:0,tk:el.classList.contains("ticker")}));
-reels.forEach(r=>{r.el.addEventListener("mouseenter",()=>r.p=1);r.el.addEventListener("mouseleave",()=>r.p=0)});
+reels.forEach(r=>{r.el.addEventListener("mouseenter",()=>r.p=1);r.el.addEventListener("mouseleave",()=>r.p=0);
+if(r.tk)return;let d=null;
+const tS=(x,y)=>{d={x,y,lx:x,m:false,v:false}};
+const tM=(x,y,ev)=>{if(!d)return;const dx=x-d.x,dy=y-d.y;if(!d.m&&!d.v){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){d.v=true;return}if(Math.abs(dx)>8){d.m=true;r.dg=true;r.el.classList.add("drag")}}if(d.m){if(ev&&ev.cancelable)ev.preventDefault();r.x+=x-d.lx;if(r.w){while(r.x<=-r.w)r.x+=r.w;while(r.x>0)r.x-=r.w}r.t.style.transform=`translate3d(${r.x}px,0,0)`}d.lx=x};
+r.el.addEventListener("touchstart",e=>{const t=e.touches[0];tS(t.clientX,t.clientY)},{passive:true});
+r.el.addEventListener("touchmove",e=>{const t=e.touches[0];tM(t.clientX,t.clientY,e)},{passive:false});
+r.el.addEventListener("touchend",()=>end(),{passive:true});r.el.addEventListener("touchcancel",()=>end(),{passive:true});
+r.el.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")tS(e.clientX,e.clientY)});
+r.el.addEventListener("pointermove",e=>{if(e.pointerType==="mouse")tM(e.clientX,e.clientY,null)});
+const end=()=>{if(d&&d.m){const blk=ev=>{ev.stopPropagation();ev.preventDefault()};r.el.addEventListener("click",blk,{capture:true,once:true});setTimeout(()=>r.el.removeEventListener("click",blk,{capture:true}),350);setTimeout(()=>r.dg=false,900)}else r.dg=false;d=null;r.el.classList.remove("drag")};
+r.el.addEventListener("pointerup",e=>{if(e.pointerType==="mouse")end()});r.el.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")end()})});
 const measure=()=>reels.forEach(r=>{r.w=r.t.scrollWidth/2;if(r.dir>0&&r.x===0)r.x=-r.w});
 measure();addEventListener("resize",measure);addEventListener("load",measure);
 document.getElementById("pz").addEventListener("click",e=>{paused=!paused;e.currentTarget.textContent=paused?"▶":"❚❚";e.currentTarget.setAttribute("aria-label",paused?"Chạy tiếp dải chạy":"Tạm dừng dải chạy")});
-const step=dt=>{if(still)return;const boost=1+Math.min(Math.abs(vel)*.12,6);reels.forEach(r=>{if(!r.w)return;if(r.tk&&paused&&r.el.id==="tk")return;if(r.p&&r.el.closest(".hon"))return;const sp=(r.tk?40:34)*boost*r.dir*(vel<-.5?-1:1);r.x+=sp*dt;if(r.x<=-r.w)r.x+=r.w;if(r.x>0)r.x-=r.w;r.t.style.transform=`translate3d(${r.x}px,0,0)`})};
+const step=dt=>{if(still)return;const boost=1+Math.min(Math.abs(vel)*.12,6);reels.forEach(r=>{if(!r.w||r.dg)return;if(r.tk&&paused&&r.el.id==="tk")return;if(r.p&&r.el.closest(".hon"))return;const sp=(r.tk?40:34)*boost*r.dir*(vel<-.5?-1:1);r.x+=sp*dt;if(r.x<=-r.w)r.x+=r.w;if(r.x>0)r.x-=r.w;r.t.style.transform=`translate3d(${r.x}px,0,0)`})};
 const st=document.querySelectorAll("#stats [data-n]");
 
 const boot=()=>{
