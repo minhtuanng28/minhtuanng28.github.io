@@ -166,6 +166,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.022em;line-height:1.08;margin:0}
 .it .m{color:var(--mist);font-size:15px;margin:0 0 6px}
 .it .m::before{content:"";display:inline-block;width:14px;height:1px;background:var(--gold);vertical-align:middle;margin-right:10px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:20px}
+.alk{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin:-6px 0 20px;padding:0 16px;border-radius:999px;background:var(--gold,#C9A45C);color:#16161F;font-size:14px;font-weight:600;text-decoration:none}.alk b{transition:transform .3s}.alk:hover b{transform:translateX(3px)}
 .tags span{font-size:12px;border:1px solid var(--dline);border-radius:999px;padding:3px 10px;color:#c9c9d8}
 .prog{position:absolute;left:0;bottom:-1px;height:1px;background:var(--gold);width:0}
 .panel{position:sticky;top:96px;background:var(--night2);border:1px solid var(--dline);border-radius:22px;padding:clamp(12px,1.6vw,20px);cursor:zoom-in}
@@ -372,7 +373,7 @@ const DEALS=chk('giaoDich',isO).map(g=>[g.duAn||"",arr(g.tien).map(Number).filte
 const R1=chk('khoanhKhacHangTren',isP),R2=chk('khoanhKhacHangDuoi',isP);
 const PARTNERS=chk('doiTac',isS);
 const TL=chk('hanhTrinh',isO).map(t=>[t.nam||"",t.chucDanh||"",t.noiLam||"",t.moTa||"",t.thoiGian||"",t.anh?t.anh:["t",arr(t.theChu)[0]||(t.noiLam||"").split(" ")[0],arr(t.theChu)[1]||t.thoiGian||""],arr(t.nhan)]);
-const APPS=chk('heThong',x=>isO(x)&&arr(x.anh).length>0).map((a,i)=>[a.nhom||"","a"+i,arr(a.anh).length,a.ten||"",a.moTa||"",a.ketQua||"",arr(a.congNghe),arr(a.nhanNoi).slice(0,2),arr(a.anh),arr(a.phongTo)]);
+const APPS=chk('heThong',x=>isO(x)&&arr(x.anh).length>0).map((a,i)=>[a.nhom||"","a"+i,arr(a.anh).length,a.ten||"",a.moTa||"",a.ketQua||"",arr(a.congNghe),arr(a.nhanNoi).slice(0,2),arr(a.anh),arr(a.phongTo),/^https?:\/\//.test(a.link||"")?a.link:"",a.chuLink||"Xem thực tế"]);
 const CC=chk('chungChi',isO),CCI=CC.filter(c=>c.anh).map(c=>c.anh);
 {const T=N.thongTin||{};const q=(sel,f)=>document.querySelectorAll(sel).forEach(f);
 if(T.dongGioiThieu)q(".eyebrow",e=>{e.innerHTML="<i></i>"+esc(T.dongGioiThieu)});
@@ -402,7 +403,7 @@ const total=DEALS.reduce((s,[,v])=>s+v.reduce((a,b)=>a+b,0),0);
 const tot=document.getElementById("tot");tot.dataset.n=total;tot.textContent=fmt(total);
 
 const list=document.getElementById("list"),shot=document.getElementById("shot"),pt=document.getElementById("pt"),panel=document.getElementById("panel");
-list.innerHTML=APPS.map(([g,k,n,t,d,m,tg],i)=>`<div class="it${i?"":" on"}"><button aria-expanded="${i?"false":"true"}">${esc(t)}<small>${esc(g)}</small></button><div class="bd"><div><p>${esc(d)}</p><p class="m">${esc(m)}</p><div class="tags">${tg.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div></div><i class="prog"></i></div>`).join("");
+list.innerHTML=APPS.map(([g,k,n,t,d,m,tg,,,,lk,lt],i)=>`<div class="it${i?"":" on"}"><button aria-expanded="${i?"false":"true"}">${esc(t)}<small>${esc(g)}</small></button><div class="bd"><div><p>${esc(d)}</p><p class="m">${esc(m)}</p><div class="tags">${tg.map(x=>`<span>${esc(x)}</span>`).join("")}</div>${lk?`<a class="alk" href="${esc(lk)}" target="_blank" rel="noopener">${esc(lt)} <b>→</b></a>`:""}</div></div><i class="prog"></i></div>`).join("");
 let ai=0,si=0,timer=null,aStart=0;const ADUR=9000;const acc=document.querySelector('.acc'),mq=matchMedia('(max-width:860px)');
 const placePanel=()=>{if(mq.matches){const host=list.querySelectorAll('.it')[ai].querySelector('.bd>div');if(panel.parentNode!==host)host.prepend(panel)}else if(panel.parentNode!==acc)acc.appendChild(panel)};
 (mq.addEventListener?mq.addEventListener('change',placePanel):mq.addListener(placePanel));

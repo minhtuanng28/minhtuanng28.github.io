@@ -62,7 +62,9 @@ window.ND = {
      nhom: "Công việc" hoặc "Bản thân"
      anh: danh sách ảnh hiện trong khung (tự chuyển lần lượt)
      phongTo: (không bắt buộc) ảnh hiện khi bấm phóng to; bỏ trống thì dùng luôn "anh"
-     nhanNoi: 2 nhãn nổi trên ảnh */
+     nhanNoi: 2 nhãn nổi trên ảnh
+     link: (không bắt buộc) đường link mở ra khi bấm nút vàng, vd fanpage
+     chuLink: (không bắt buộc) chữ trên nút, mặc định "Xem thực tế" */
   heThong: [
     { nhom: "Công việc", ten: "Ads Command Center",
       moTa: "Mọi tài khoản quảng cáo Meta trên một màn hình: chi tiêu, tin nhắn, chi phí mỗi tin theo từng dự án và chiến dịch. Tự cảnh báo tài khoản lỗi và chiến dịch kém.",
@@ -78,12 +80,22 @@ window.ND = {
       nhanNoi: ["Quét inbox mỗi 15 phút", "Tự chia sale theo dự án"],
       anh: ["app-crm-1.webp", "app-crm-2.webp", "app-crm-3.webp"] },
 
-    { nhom: "Công việc", ten: "Agent đăng bài fanpage",
-      moTa: "Mỗi ngày AI tìm tin Marketing và bất động sản đáng đọc, Gemini viết lại thành bài. Tuấn duyệt một chạm trong Học viện, bài tự lên lịch đăng.",
+    { nhom: "Công việc", ten: "Workflow AI Agent đăng bài",
+      moTa: "Mỗi ngày agent tự tìm tin Marketing và bất động sản đáng đọc, Gemini viết lại thành bài kèm caption, hashtag. Bài viết và video AI cùng đổ về bàn duyệt trong Học viện, Tuấn duyệt một chạm là tự lên lịch đăng fanpage.",
       ketQua: "2 bài mỗi ngày, chỉ cần bấm duyệt",
       congNghe: ["Gemini API", "Meta Pages API", "Apps Script"],
       nhanNoi: ["Gemini viết bài", "Duyệt một chạm"],
-      anh: ["app-agent-1.webp"] },
+      anh: ["app-agent-1.webp"],
+      link: "https://www.facebook.com/profile.php?id=61558148467020", chuLink: "Xem fanpage đang chạy" },
+
+    { nhom: "Công việc", ten: "Tool AI làm video cá nhân hoá",
+      moTa: "Dán link một bài báo, AI tự đọc bài, chọn ảnh, viết kịch bản, kiểm lại số liệu rồi đọc bằng giọng nhân bản của chính Tuấn. Video 9:16 ra kèm phụ đề karaoke, biểu đồ, nhạc nền, logo và outro Mintun, xong là về bàn duyệt để đăng.",
+      ketQua: "Từ một link báo ra video mang giọng của Tuấn",
+      congNghe: ["Gemini API", "ElevenLabs", "Claude", "GitHub Pages"],
+      nhanNoi: ["Nhân bản giọng của tôi", "Tự kiểm số liệu"],
+      anh: ["app-video-1.webp", "app-video-2.webp", "app-video-3.webp", "app-video-4.webp"],
+      phongTo: ["app-video-1.webp", "app-video-2.webp", "app-video-3.webp", "app-video-p4.webp"],
+      link: "https://www.facebook.com/profile.php?id=61558148467020", chuLink: "Xem video trên fanpage" },
 
     { nhom: "Bản thân", ten: "Học viện Marketing Engineering",
       moTa: "Một thế giới 3D gom mọi lớp học, công cụ và lịch làm việc: lớp AI agent, dữ liệu, bàn duyệt bài, quầy CRM, quầy tài chính, quầy sức khoẻ và đồng hồ Pomodoro.",
