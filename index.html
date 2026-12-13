@@ -380,7 +380,7 @@ if(T.dongGioiThieu)q(".eyebrow",e=>{e.innerHTML="<i></i>"+esc(T.dongGioiThieu)})
 if(T.moTaNgan)q(".hero .sub",e=>e.textContent=T.moTaNgan);
 if(T.zalo){const z=String(T.zalo).replace(/\D/g,"");q('a[href*="zalo.me/"]',a=>a.href="https://zalo.me/"+z);q('a[href*="zalo.me/"] strong',e=>e.textContent=z.replace(/^(\d{4})(\d{3})(\d+)$/,"$1 $2 $3"))}
 if(T.email){q('a[href^="mailto:"]',a=>{a.href="mailto:"+T.email;a.textContent=T.email});q("[data-copy]",b=>b.dataset.copy=T.email)}
-if(T.facebook){q('a[href*="facebook.com"]',a=>a.href=T.facebook);q('a[href*="facebook.com"] strong',e=>e.textContent=T.facebook.replace(/^https?:\/\/(www\.)?/,""))}
+if(/^https?:\/\//i.test(T.facebook||"")){q('a[href*="facebook.com"]',a=>a.href=T.facebook);q('a[href*="facebook.com"] strong',e=>e.textContent=T.facebook.replace(/^https?:\/\/(www\.)?/,""))}
 const qt=document.querySelector(".quote");if(qt&&T.cauTrich)qt.innerHTML="“"+esc(T.cauTrich)+"”<small>"+esc(T.nguonCauTrich||"")+"</small>";
 const SL=chk('soLieu',isO).slice(0,3),sg=document.getElementById("stats");if(sg&&SL.length)sg.innerHTML=SL.map(x=>`<div><b data-n="${Number(x.so)||0}">${fmt(Number(x.so)||0)}</b><span>${esc(x.moTa||"")}</span></div>`).join("")+`<div><b><span data-n="0" id="tot">0</span><small>tỷ</small></b><span>tiền hàng từ giao dịch được vinh danh</span></div>`;
 if(bad.length)warn("Có dòng viết sai trong noi-dung.js: "+bad.slice(0,3).join("; ")+". Thường do thiếu dấu phẩy ở cuối dòng ngay phía trên, hoặc thiếu ảnh.");
@@ -389,7 +389,7 @@ const tg=document.querySelector(".tiles");if(tg&&CC.length)tg.innerHTML=CC.map(c
 const fig=([k,c])=>`<figure><img src="img/${esc(k)}" alt="${esc(c||"Minh Tuấn")}" decoding="async">${c?`<figcaption>${esc(c)}</figcaption>`:""}</figure>`;
 document.getElementById("r1").innerHTML=R1.map(fig).join("").repeat(2);
 document.getElementById("r2").innerHTML=R2.map(fig).join("").repeat(2);
-const hf=n=>`<figure data-g="vd" data-i="${VD.indexOf(n)}"><img src="img/${th(n)}" alt="Vinh danh giao dịch" loading="lazy" decoding="async"></figure>`;
+const hf=n=>`<figure data-g="vd" data-i="${VD.indexOf(n)}"><img src="img/${esc(th(n))}" alt="Vinh danh giao dịch" loading="lazy" decoding="async"></figure>`;
 document.getElementById("r4").innerHTML=PO.map(hf).join("").repeat(2);
 document.getElementById("r5").innerHTML=CH.map(hf).join("").repeat(2);
 const TLI=TL.filter(t=>typeof t[5]==="string").map(t=>t[5]);
@@ -405,7 +405,7 @@ const tot=document.getElementById("tot");tot.dataset.n=total;tot.textContent=fmt
 const list=document.getElementById("list"),shot=document.getElementById("shot"),pt=document.getElementById("pt"),panel=document.getElementById("panel");
 list.innerHTML=APPS.map(([g,k,n,t,d,m,tg,,,,lk,lt],i)=>`<div class="it${i?"":" on"}"><button aria-expanded="${i?"false":"true"}">${esc(t)}<small>${esc(g)}</small></button><div class="bd"><div><p>${esc(d)}</p><p class="m">${esc(m)}</p><div class="tags">${tg.map(x=>`<span>${esc(x)}</span>`).join("")}</div>${lk?`<a class="alk" href="${esc(lk)}" target="_blank" rel="noopener">${esc(lt)} <b>→</b></a>`:""}</div></div><i class="prog"></i></div>`).join("");
 let ai=0,si=0,timer=null,aStart=0;const ADUR=9000;const acc=document.querySelector('.acc'),mq=matchMedia('(max-width:860px)');
-const placePanel=()=>{if(mq.matches){const host=list.querySelectorAll('.it')[ai].querySelector('.bd>div');if(panel.parentNode!==host)host.prepend(panel)}else if(panel.parentNode!==acc)acc.appendChild(panel)};
+const placePanel=()=>{if(!APPS.length)return;if(mq.matches){const host=list.querySelectorAll('.it')[ai].querySelector('.bd>div');if(panel.parentNode!==host)host.prepend(panel)}else if(panel.parentNode!==acc)acc.appendChild(panel)};
 (mq.addEventListener?mq.addEventListener('change',placePanel):mq.addListener(placePanel));
 const setApp=i=>{ai=i;const a=APPS[i];pt.textContent=a[3];panel.dataset.g="app-"+a[1];si=0;panel.dataset.i=0;
 shot.innerHTML=a[8].map((f,j)=>`<img src="img/${esc(f)}" alt="${esc(a[3])} – ảnh ${j+1}" decoding="async"${j?"":' class="on"'}>`).join("")+`<div class="chips">${a[7].map((c,j)=>`<span class="chip" style="${j?"right:6%;bottom:12%":"left:5%;top:10%"}">${esc(c)}</span>`).join("")}</div>`;
@@ -419,7 +419,7 @@ const p=Math.min((now-aStart)/ADUR,1);const pg=list.querySelectorAll(".prog")[ai
 let accVis=false;new IntersectionObserver(es=>es.forEach(e=>{accVis=e.isIntersecting;if(accVis)aStart=performance.now()-(Math.min((performance.now()-aStart),ADUR*.0))})).observe(panel);
 
 const fbx=document.getElementById("fbx");
-fbx.innerHTML=FB.map(([n,w,h],i)=>`<button data-g="fb" data-i="${i}" aria-label="Phóng to phản hồi ${i+1}"><img src="img/${th(n)}" alt="Phản hồi ${i+1}" width="${w}" height="${h}" loading="lazy" decoding="async"></button>`).join("");
+fbx.innerHTML=FB.map(([n,w,h],i)=>`<button data-g="fb" data-i="${i}" aria-label="Phóng to phản hồi ${i+1}"><img src="img/${esc(th(n))}" alt="Phản hồi ${i+1}" width="${w}" height="${h}" loading="lazy" decoding="async"></button>`).join("");
 const layout=()=>{const W=fbx.clientWidth,cols=W>1000?6:W>720?4:3,cw=W/cols,iw=Math.min(cw*1.38,W*.5);let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 let maxY=0;const rowH=iw*.66;[...fbx.children].forEach((b,i)=>{const im=b.querySelector("img");const w=im.naturalWidth||FB[i][1],h=im.naturalHeight||FB[i][2];const ih=iw*h/w*(h>w?.62:1);const c=i%cols,r=Math.floor(i/cols);
 let x=c*cw+(cw-iw)/2+(rnd()-.5)*cw*.55;x=Math.max(0,Math.min(W-iw,x));const y=r*rowH+(rnd()-.5)*rowH*.35+(c%2?rowH*.22:0);
@@ -427,21 +427,35 @@ b.style.cssText=`left:${x}px;top:${Math.max(0,y)}px;width:${h>w?iw*.62:iw}px;z-i
 layout();new ResizeObserver(layout).observe(fbx);let lt=0;fbx.querySelectorAll("img").forEach(im=>im.addEventListener("load",()=>{clearTimeout(lt);lt=setTimeout(layout,120)}));
 
 const G={vd:VD,fb:FB.map(x=>x[0]),tl:TLI,cert:CCI};APPS.forEach(a=>G["app-"+a[1]]=a[9].length?a[9]:a[8]);
-let cur=null,ci=0;const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc");
+let cur=null,ci=0,returnFocus=null;const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc");
 const show=()=>{const a=G[cur];ci=(ci+a.length)%a.length;lb.classList.remove('zm');lbi.style.opacity=0;lbi.onload=()=>lbi.style.opacity=1;lbi.src="img/"+a[ci];lbc.textContent=`${ci+1} / ${a.length}`;[1,-1].forEach(k=>{const p=new Image();p.src="img/"+a[(ci+k+a.length)%a.length]})};
-const openLb=(g,i)=>{cur=g;ci=i;show();lb.classList.add("on");document.documentElement.classList.add('lock');window.__lenis&&window.__lenis.stop();lb.querySelector(".x").focus({preventScroll:true})};
-const closeLb=()=>{lb.classList.remove("on","zm");document.documentElement.classList.remove('lock');window.__lenis&&window.__lenis.start()};
-document.addEventListener("click",e=>{const t=e.target.closest("[data-g]");if(t&&!lb.contains(t))openLb(t.dataset.g,+t.dataset.i||0)});
+const openLb=(g,i,trigger)=>{
+ if(!G[g]?.length)return;
+ returnFocus=trigger||document.activeElement;
+ if(returnFocus&&!returnFocus.matches('a,button,[tabindex]'))returnFocus.tabIndex=-1;
+ cur=g;ci=i;show();lb.classList.add("on");document.documentElement.classList.add('lock');window.__lenis&&window.__lenis.stop();lb.querySelector(".x").focus({preventScroll:true})};
+const closeLb=()=>{lb.classList.remove("on","zm");document.documentElement.classList.remove('lock');window.__lenis&&window.__lenis.start();returnFocus?.focus({preventScroll:true})};
+document.addEventListener("click",e=>{const t=e.target.closest("[data-g]");if(t&&!lb.contains(t))openLb(t.dataset.g,+t.dataset.i||0,t)});
 panel.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openLb(panel.dataset.g,+panel.dataset.i)}});
 lb.addEventListener("click",e=>{if(e.target===lb)closeLb()});
 lbi.addEventListener("click",e=>{e.stopPropagation();const r=lbi.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;const z=lb.classList.toggle("zm");if(z)requestAnimationFrame(()=>{lb.scrollLeft=lbi.offsetWidth*fx-lb.clientWidth/2;lb.scrollTop=lbi.offsetHeight*fy-lb.clientHeight/2});else lb.scrollTo(0,0)});
 lb.querySelector(".x").onclick=closeLb;lb.querySelector(".pv").onclick=()=>{ci--;show()};lb.querySelector(".nx").onclick=()=>{ci++;show()};
-addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft"){ci--;show()}if(e.key==="ArrowRight"){ci++;show()}});
+addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Tab"){
+ const buttons=lb.querySelectorAll("button");
+ if(e.shiftKey&&document.activeElement===buttons[0]){e.preventDefault();buttons[buttons.length-1].focus()}
+ else if(!e.shiftKey&&document.activeElement===buttons[buttons.length-1]){e.preventDefault();buttons[0].focus()}
+}
+if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft"){ci--;show()}if(e.key==="ArrowRight"){ci++;show()}});
 let tx=0;lb.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});lb.addEventListener("touchend",e=>{if(lb.classList.contains('zm'))return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){ci+=d<0?1:-1;show()}},{passive:true});
 document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async e=>{e.preventDefault();const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Đã chép"}catch(_){b.textContent="Chép thủ công"}setTimeout(()=>b.textContent=t,1600)}));
 
 const nav=document.getElementById("nav"),mn=document.getElementById("mn"),sheet=document.getElementById("sheet");
 const setMenu=o=>{nav.classList.toggle("open",o);mn.setAttribute("aria-expanded",o);mn.setAttribute("aria-label",o?"Đóng menu":"Mở menu");sheet.setAttribute("aria-hidden",!o);nav.classList.toggle("on",o||scrollY>30)};
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&nav.classList.contains("open")&&!lb.classList.contains("on")){
+  setMenu(false);mn.focus();
+ }
+});
 mn.addEventListener("click",()=>setMenu(!nav.classList.contains("open")));
 sheet.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
 addEventListener("scroll",()=>nav.classList.toggle("on",scrollY>30),{passive:true});
