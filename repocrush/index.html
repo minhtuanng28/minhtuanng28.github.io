@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repo Crush: every repo from the videos</title>
+<meta name="description" content="Links to every GitHub repo and AI story from the Repo Crush videos.">
+<meta property="og:title" content="Repo Crush: every repo from the videos">
+<meta property="og:description" content="Links to every GitHub repo and AI story from the Repo Crush videos.">
+<meta property="og:image" content="https://minhtuanng28.github.io/repocrush/share.jpg">
+<meta property="og:url" content="https://minhtuanng28.github.io/repocrush/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffb2cf">
+<link rel="icon" href="avatar.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500;700;800&family=Lexend:wght@400;600&display=swap">
+<style>
+:root{--pink:#ffb2cf;--blush:#ffcfe1;--red:#d9002f;--ink:#000;--white:#fff}
+*{box-sizing:border-box}
+html{background:var(--pink);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:400 1rem/1.5 Lexend,system-ui,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.25rem 1.25rem 3rem}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2{font-family:Handjet,Lexend,sans-serif;margin:0;text-wrap:balance}
+header{display:grid;grid-template-columns:1fr auto;gap:0 1rem;align-items:end}
+h1{font-weight:800;font-size:clamp(3.6rem,19vw,7.5rem);line-height:.8;letter-spacing:-.01em}
+header img{width:clamp(5.5rem,26vw,9rem);height:auto;border-radius:50%;display:block}
+.lead{grid-column:1/-1;margin:1.1rem 0 0;max-width:34rem}
+.follow{margin:.75rem 0 0;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;grid-column:1/-1}
+.follow a{padding:.35rem 0;font-weight:600}
+.love{display:flex;align-items:center;gap:1.25rem;margin:1.5rem 0}
+.heart{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;flex:0 0 8.5rem}
+.heart>*{aspect-ratio:1;border:0;padding:0;display:block}
+.heart i{background:var(--blush)}
+.heart a{background:var(--red)}
+.heart a:hover,.heart a:focus-visible{background:var(--ink)}
+.count{margin:0;font-size:.95rem}
+input{width:100%;font:inherit;font-size:1.05rem;padding:.85rem 1rem;border:3px solid var(--ink);border-radius:0;background:var(--white);color:var(--ink)}
+input::placeholder{color:#555;opacity:1}
+ol{list-style:none;margin:1.25rem 0 0;padding:0}
+li{border-top:3px solid var(--ink);padding:1.1rem 0 1.4rem;scroll-margin-top:1rem}
+li:target{background:var(--blush);box-shadow:0 0 0 .6rem var(--blush)}
+h2{font-weight:700;font-size:clamp(1.9rem,8vw,2.6rem);line-height:1}
+li p{margin:.45rem 0 0;max-width:36rem}
+.note{font-size:.92rem}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem;margin-top:.9rem}
+.main{background:var(--ink);color:var(--white);text-decoration:none;font-weight:600;padding:.7rem 1.1rem;overflow-wrap:anywhere}
+.main:hover{background:var(--red)}
+.go a:not(.main){padding:.5rem 0}
+.tool{background:var(--white);padding:.7rem .9rem;font-size:.95rem}
+.none{padding:1.5rem 0;border-top:3px solid var(--ink)}
+footer{border-top:3px solid var(--ink);padding-top:1rem;font-size:.92rem}
+footer p{margin:0 0 .6rem;max-width:36rem}
+[hidden]{display:none!important}
+@media (min-width:44rem){.top{display:grid;grid-template-columns:1fr 15rem;gap:2.5rem;align-items:end}.love{display:block;margin:0}.heart{gap:.3rem;margin-bottom:.6rem}.find{margin-top:2rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <header>
+      <h1>Repo Crush</h1>
+      <img src="avatar.webp" width="240" height="240" alt="Repo Crush, a cartoon guy with messy black hair and glasses">
+      <p class="lead">Saw a repo in one of the videos? The link is here, with the catch we mentioned.</p>
+      <nav class="follow" aria-label="Follow Repo Crush"><a href="https://www.tiktok.com/@repocrush">TikTok</a><a href="https://www.youtube.com/@repocrush">YouTube</a></nav>
+    </header>
+    <div class="love">
+      <div class="heart" id="heart" aria-hidden="true"></div>
+      <p class="count" id="count"></p>
+    </div>
+  </div>
+  <div class="find"><input id="q" type="search" placeholder="Search, for example music or 3D" aria-label="Search the videos" autocomplete="off"></div>
+  <main><ol id="list"></ol><p class="none" id="none" role="status" hidden></p></main>
+  <footer>
+    <p id="ad" hidden>Links marked “paid link” earn Repo Crush a commission if you buy, at no extra cost to you. Repos and news sources are never paid.</p>
+    <p>Repo Crush did not make these projects and is not connected with their owners. Read the code and the license before you install anything.</p>
+  </footer>
+</div>
+<script src="links.js?v=1"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k.filter(Boolean)); return e; };
+  const ok = u => /^https:\/\//.test(u || ''), luc = x => Date.parse(x.at + ':00+07:00');
+  const ds = ITEMS.filter(x => luc(x) <= Date.now()).sort((a, b) => luc(b) - luc(a));
+  const id = x => x.title.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const ngoai = (href, text, cls, rel) => el('a', { href, textContent: text, className: cls || '', target: '_blank', rel: rel || 'noopener' });
+  let coAff = false;
+
+  const list = $('#list');
+  ds.forEach(x => {
+    const t = TOOLS[x.tool], aff = t && ok(t.url); coAff = coAff || !!aff;
+    const go = el('div', { className: 'go' },
+      x.repo ? ngoai('https://github.com/' + x.repo, 'Open ' + x.repo, 'main') : ok(x.source) ? ngoai(x.source, 'Read it on ' + x.by, 'main') : null,
+      ok(x.tiktok) && ngoai(x.tiktok, 'Watch on TikTok'), ok(x.youtube) && ngoai(x.youtube, 'Watch on YouTube'));
+    const li = el('li', { id: id(x) }, el('h2', { textContent: x.title }), el('p', { textContent: x.text }), x.note && el('p', { className: 'note', textContent: 'Good to know: ' + x.note }), go,
+      aff && el('p', { className: 'tool' }, 'Goes with it: ', ngoai(t.url, t.name, '', 'sponsored noopener'), ', ' + t.why + ' (paid link)'));
+    li.dataset.t = [x.title, x.text, x.repo, x.by].join(' ').toLowerCase();
+    list.append(li);
+  });
+  $('#ad').hidden = !coAff;
+  $('.find').hidden = ds.length < 5;
+
+  // Trái tim: mỗi ô đỏ là một video đã lên, đầy dần từ dưới lên.
+  const hinh = ['.XX...XX.', 'XXXX.XXXX', 'XXXXXXXXX', 'XXXXXXXXX', '.XXXXXXX.', '..XXXXX..', '...XXX...', '....X....'], o = [];
+  hinh.forEach((r, y) => [...r].forEach((c, k) => { const b = c === 'X' ? el('i') : el('span'); if (c === 'X') o.push([y, k, b]); $('#heart').append(b); }));
+  const tong = o.length; o.sort((a, b) => b[0] - a[0] || Math.abs(a[1] - 4) - Math.abs(b[1] - 4));
+  const phu = Math.floor(Math.max(0, ds.length - 1) / tong) * tong; // đầy tim thì bắt đầu trái tim mới
+  [...ds].reverse().slice(phu).forEach((x, i) => o[i][2].replaceWith(el('a', { href: '#' + id(x), title: x.title, tabIndex: -1 })));
+  $('#count').textContent = ds.length === 1 ? '1 crush so far. Each new video fills a square.' : ds.length + ' crushes so far. Each new video fills a square.';
+
+  $('#q').oninput = e => {
+    const tu = e.target.value.trim().toLowerCase().split(/\s+/).filter(Boolean); let n = 0;
+    for (const li of list.children) { li.hidden = !tu.every(w => li.dataset.t.includes(w)); n += !li.hidden; }
+    $('#none').hidden = n > 0; $('#none').textContent = 'No video matches “' + e.target.value.trim() + '”. Try the repo name or one simple word.';
+  };
+  if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+})();
+</script>
+</body>
+</html>
